@@ -7,6 +7,7 @@ import { Kundli, MoonDivider, Reveal, SectionTitle, Leaf, HexPortrait } from '..
 import { LotusDivider, PalmLeaf, PlanetRow, TopPill, CtaBlock, AstroWheel, Olai, Thumb, StarDots } from '../components/RefDecor.jsx'
 import { slides, team, countries, about, testimonials } from '../data.js'
 import { useLang } from '../i18n/index.jsx'
+import { updateSeoMetadata } from '../lib/seo.js'
 
 const WorldMap = lazy(() => import('../components/WorldMap.jsx'))
 const Phone = ({ children }) => <span className="num">{children}</span>
@@ -71,16 +72,13 @@ function Lineage() {
 
 export default function Home() {
   const { t, lang } = useLang()
-  useEffect(() => { document.title = t('Online Nadi Astrology in Chennai | Online Nadi Astrology') }, [lang])
   useEffect(() => {
-    // canonical + og:url from the site's own origin (works on any domain)
-    const url = window.location.origin + '/'
-    let c = document.querySelector('link[rel="canonical"]')
-    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c) }
-    c.href = url
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content', url + 'img/original.png')
-  }, [])
+    updateSeoMetadata({
+      title: t('Online Nadi Astrology in Chennai | Online Nadi Astrology'),
+      description: t("Authentic palm-leaf Nadi astrology by Guruji A. Sivasamy's family. Trusted by seekers in 16 countries. Call +91 9443828187."),
+      path: '/',
+    })
+  }, [lang])
   return (
     <>
       <Hero />

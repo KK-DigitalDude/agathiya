@@ -6,6 +6,7 @@ import { Wheel, Reveal } from '../components/Cosmos.jsx'
 import MessageForm from '../components/MessageForm.jsx'
 import Gallery from './Gallery.jsx'
 import { useLang } from '../i18n/index.jsx'
+import { descriptionFromHtml, updateSeoMetadata } from '../lib/seo.js'
 
 const SLOT = '<!--SLOT:contact-form-->'
 
@@ -28,7 +29,11 @@ export default function Page({ slug }) {
   const [slot, setSlot] = useState(null)
 
   useEffect(() => {
-    document.title = `${t(page.title)} | ${t('Sri Agathiya Siva Nadi')}`
+    updateSeoMetadata({
+      title: `${t(page.title)} | ${t('Sri Agathiya Siva Nadi')}`,
+      description: descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
+      path: `/${slug}`,
+    })
     setSlot(document.getElementById('slot-contact-form'))
   }, [page, slug, lang])
 
