@@ -61,7 +61,7 @@ export const quickLinks = [
   ['Videos', 'videos'], ['Contact', 'contact'],
 ].map(([label, p]) => ({ label, href: '/' + p }))
 
-export const countries = ['Canada', 'Russia', 'UK', 'USA', 'UAE', 'Malaysia', 'China', 'Hong Kong', 'Australia', 'Singapore', 'Italy', 'Brazil', 'Germany', 'France', 'Japan', 'New Zealand']
+export const countries = ['India', 'Canada', 'Russia', 'UK', 'USA', 'UAE', 'Malaysia', 'China', 'Hong Kong', 'Australia', 'Singapore', 'Italy', 'Brazil', 'Germany', 'France', 'Japan', 'New Zealand']
 
 // One WhatsApp number for the floating icon and the message form.
 export const WA_NUMBER = '919443828187'

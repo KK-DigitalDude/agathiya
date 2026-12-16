@@ -42,7 +42,7 @@ export function Wheel({ className = '' }) {
             <circle cx="200" cy="200" r={r} strokeWidth=".3" opacity=".5" />
             <g>
               <animateTransform attributeName="transform" type="rotate" from={`${i * 40} 200 200`} to={`${i * 40 + (i % 2 ? -360 : 360)} 200 200`} dur={`${dur}s`} repeatCount="indefinite" />
-              <circle cx={200 + r} cy="200" r="7.5" fill="#0f0820" stroke="currentColor" strokeWidth=".8" />
+              <circle cx={200 + r} cy="200" r="7.5" fill="#1A0500" stroke="currentColor" strokeWidth=".8" />
               <text x={200 + r} y="200.5" fill="currentColor" stroke="none" fontSize="9.5" textAnchor="middle" dominantBaseline="central" fontFamily="'Segoe UI Symbol','Noto Sans Symbols 2',serif">{T(p)}</text>
             </g>
           </g>
@@ -80,7 +80,7 @@ export function MoonDivider() {
           return (
             <g key={i}>
               <circle cx={cx} cy="15" r="9" fill="#e3b64f" />
-              <g clipPath={`url(#mc${i})`}><circle cx={cx + off} cy="15" r="9.4" fill="#150a2a" /></g>
+              <g clipPath={`url(#mc${i})`}><circle cx={cx + off} cy="15" r="9.4" fill="#2D0D00" /></g>
               <circle cx={cx} cy="15" r="10" fill="none" stroke="#e3b64f" strokeWidth=".8" />
             </g>
           )
@@ -154,9 +154,9 @@ export function HexPortrait({ src, alt, glyph }) {
         <clipPath id={'c' + id}><polygon points={HEX} transform="translate(100 86.6) scale(.93) translate(-100 -86.6)" /></clipPath>
       </defs>
       <polygon className="hex-glow" points={HEX} transform="translate(100 86.6) scale(1.06) translate(-100 -86.6)" fill="none" stroke="#e3b64f" strokeWidth=".8" strokeDasharray="2 5" />
-      <polygon points={HEX} fill={`url(#g${id})`} stroke="#0f0820" strokeWidth="3" />
+      <polygon points={HEX} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
       <g clipPath={`url(#c${id})`}>
-        <rect width="200" height="173.2" fill="#0f0820" />
+        <rect width="200" height="173.2" fill="#1A0500" />
         <image href={src} x="-4" y="-4" width="208" height="181.2" preserveAspectRatio="xMidYMin slice" />
       </g>
       <polygon points={HEX} transform="translate(100 86.6) scale(.93) translate(-100 -86.6)" fill="none" stroke="#f6dc8d" strokeWidth="1.2" />

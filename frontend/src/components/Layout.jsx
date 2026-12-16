@@ -76,15 +76,14 @@ function Footer() {
           <div>
             <h3>{t('Contact Us')}</h3>
             <ul className="contact">
-              <li><b>{t('Head Office')}</b><br />{t('Guruji A. Sivasamy,')}<br />{t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')}<br />{t('18, Milladi Street, Vaitheshwareen Koil, Sirkali (Taluk), Nagai Dist')}<br />{t('Phone')} : <Phone>04364 279 463</Phone><br /><a href="https://goo.gl/maps/iYdwHjWuhNcux5j79" target="_blank" rel="noopener noreferrer">{t('Location')}</a></li>
-              <li><b>{t('Branch Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')} {t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer">{t('Location')}</a></li>
+              <li><b>{t('Our Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')} {t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a className="maplink" href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>{t('Location')}<span aria-hidden="true">↗</span></a></li>
               <li>{t('Email')} :<br />sriagathiyastrology@gmail.com</li>
               <li>{t('Mobile')} :<br /><Phone>(+91) 9443828187</Phone><br /><Phone>(+91) 74023 27303</Phone></li>
             </ul>
           </div>
         </div>
       </footer>
-      <div className="copy">{t('Copyright @')} <Phone>2025</Phone> {t('Sri Agathiya Siva Nadi. All Rights Reserved. Powered by')} <a href="https://digital-dude.com/" target="_blank" rel="noopener noreferrer">Digital Dude</a></div>
+      <div className="copy">{t('Copyright @')} <Phone>2026</Phone> {t('Sri Agathiya Siva Nadi. All Rights Reserved. Powered by')} <a href="https://digital-dude.com/" target="_blank" rel="noopener noreferrer">Digital Dude</a></div>
     </>
   )
 }
