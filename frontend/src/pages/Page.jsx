@@ -55,7 +55,7 @@ export default function Page({ slug }) {
         ) : (
           <div className={'prose ' + (page.cls || '')} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
         )}
-        {slot && createPortal(<MessageForm variant="contact" source="contact" />, slot)}
+        {slot && createPortal(<MessageForm variant="contact" />, slot)}
       </section>
     </>
   )

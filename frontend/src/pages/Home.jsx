@@ -151,7 +151,7 @@ export default function Home() {
         <Olai side="right" pos="top" />
         <div className="wrap">
           <SectionTitle>{t('Send Us A Message')}</SectionTitle>
-          <Reveal><MessageForm variant="home" source="home" /></Reveal>
+          <Reveal><MessageForm variant="home" /></Reveal>
         </div>
       </section>
     </>

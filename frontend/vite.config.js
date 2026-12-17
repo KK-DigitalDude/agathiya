@@ -3,9 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    port: 5173,
-    // local dev: forward API calls to the Express backend (npm run dev in /backend)
-    proxy: { '/api': { target: 'http://localhost:5000', changeOrigin: true } },
-  },
+  server: { port: 5173 },
 })

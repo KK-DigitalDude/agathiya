@@ -1,12 +1,11 @@
 import React, { useState } from 'react'
-import { sendMessage } from '../lib/api.js'
 import { Leaf } from './Cosmos.jsx'
 import { WA_NUMBER } from '../data.js'
 import { useLang } from '../i18n/index.jsx'
 
 const empty = { name: '', email: '', phone: '', message: '', website: '' }
 
-export default function MessageForm({ variant = 'home', source = 'home' }) {
+export default function MessageForm({ variant = 'home' }) {
   const { t } = useLang()
   const star = variant === 'contact' ? ' *' : ''
   const [f, setF] = useState(empty)
@@ -15,15 +14,13 @@ export default function MessageForm({ variant = 'home', source = 'home' }) {
 
   function submit(e) {
     e.preventDefault()
+    if (f.website) return // honeypot filled: a bot, ignore
     // Open WhatsApp straight away (inside the click) so mobile browsers don't block it as a pop-up.
     const lines = [t("Hello, I'm {name}. I found you through your website.").replace('{name}', f.name.trim()), '', f.message.trim()]
     if (f.phone.trim()) lines.push('', `${t('Phone')}: ${f.phone.trim()}`)
     if (f.email.trim()) lines.push(`${t('Email')}: ${f.email.trim()}`)
     const url = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(lines.join('\n').trim())}`
     window.open(url, '_blank', 'noopener,noreferrer')
-
-    // Keep a copy in the database too — never blocks or breaks the WhatsApp hand-off.
-    if (!f.website) sendMessage({ ...f, source }).catch(() => {})
     setF(empty)
     setState({ s: 'ok', msg: t('Opening WhatsApp — just press send to deliver your message.') })
   }
