@@ -157,7 +157,7 @@ export function HexPortrait({ src, alt, glyph }) {
       <polygon points={HEX} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
       <g clipPath={`url(#c${id})`}>
         <rect width="200" height="173.2" fill="#1A0500" />
-        <image href={src} x="-4" y="-14" width="208" height="234" preserveAspectRatio="xMidYMid slice" />
+        <image href={src} x="6" y="-4" width="188" height="211" preserveAspectRatio="xMidYMid slice" />
       </g>
       <polygon points={HEX} transform="translate(100 86.6) scale(.93) translate(-100 -86.6)" fill="none" stroke="#f6dc8d" strokeWidth="1.2" />
       {[[50, 0], [150, 0], [200, 86.6], [150, 173.2], [50, 173.2], [0, 86.6]].map(([x, y], i) => (
