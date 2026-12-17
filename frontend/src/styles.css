@@ -682,8 +682,8 @@ footer .contact li a.maplink:hover{color:#1A0500}
 /* new logo banner */
 .logo{border-radius:3.4%/11.6%;overflow:hidden}
 .logo img{display:block;width:100%;height:auto}
-.plates{width:min(322px,100%)}
-@media(max-width:600px){.plates{width:min(250px,70%)}}
+.plates{width:min(420px,100%)}
+@media(max-width:600px){.plates{width:min(310px,82%)}}
 
 /* mobile menu: underline only under the active label, starting at its left edge */
 @media(max-width:1100px){
