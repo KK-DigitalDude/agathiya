@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://iswariyasivasamy.com'
 
-const SHARE_IMAGE = `${SITE_URL}/img/original.png`
+const SHARE_IMAGE = `${SITE_URL}/img/og-image.jpg`
 
 function setMeta(selector, attribute, value, content) {
   let element = document.head.querySelector(selector)
