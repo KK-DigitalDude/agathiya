@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://frontend-digital-dude.vercel.app'
+export const SITE_URL = 'https://iswariyasivasamy.com'
 
 const SHARE_IMAGE = `${SITE_URL}/img/original.png`
 
