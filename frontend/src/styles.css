@@ -39,9 +39,9 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',serif;font-weight:700;letter-spacing:.0
 .wheel-bg{position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:1;margin:calc(min(900px,120vw)/-2 + 30px) 0 0 calc(min(900px,120vw)/-2);z-index:1;pointer-events:none}
 .wheel{width:100%;height:100%;color:var(--gold);opacity:.22}
 .om{display:flex;flex-direction:column;align-items:center;gap:.1rem;margin-bottom:1.1rem}
-.om-glyph{font:600 3rem/1 'Noto Sans Tamil',serif;color:var(--gold2);text-shadow:0 0 24px #e3b64f,0 0 48px #e3b64f88}
-.om-text{font:700 clamp(1rem,2.2vw,1.35rem)/1.3 'Plus Jakarta Sans',serif;letter-spacing:.42em;padding-left:.42em;color:var(--gold2);text-shadow:0 0 14px #e3b64f88}
-.om-rule{display:flex;align-items:center;gap:12px;width:min(300px,70vw);margin-top:.5rem}
+.om-glyph{font:600 2rem/1 'Noto Sans Tamil',serif;color:var(--gold2);text-shadow:0 0 24px #e3b64f,0 0 48px #e3b64f88}
+.om-text{font:700 clamp(.7rem,1.3vw,.95rem)/1.3 'Plus Jakarta Sans',serif;letter-spacing:.3em;padding-left:.3em;color:var(--gold2);text-shadow:0 0 14px #e3b64f88}
+.om-rule{display:flex;align-items:center;gap:10px;width:min(200px,60vw);margin-top:.35rem}
 .om-rule::before,.om-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .om-rule::after{transform:scaleX(-1)}
 .om-rule i{width:8px;height:8px;rotate:45deg;background:var(--kumkum);border:1px solid var(--gold)}
@@ -67,7 +67,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',serif;font-weight:700;letter-spacing:.0
 
 /* ---------- hero slider ---------- */
 .hero{padding:2.6rem 0 1.2rem}
-.slider{position:relative;aspect-ratio:1920/672;background:#000;border:1px solid var(--gold);box-shadow:0 0 0 7px var(--night),0 0 0 8px var(--gold3),0 0 0 14px #5a122455,0 28px 60px #3d1c0240;overflow:hidden}
+.slider{position:relative;aspect-ratio:2/1;width:min(100%,1180px,calc((100vh - 130px) * 2));min-width:0;margin-inline:auto;background:#000;border:1px solid var(--gold);box-shadow:0 0 0 7px var(--night),0 0 0 8px var(--gold3),0 0 0 14px #5a122455,0 28px 60px #3d1c0240;overflow:hidden}
 .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .corner{position:absolute;width:34px;height:34px;pointer-events:none;border:2px solid var(--gold2)}
 .corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}.corner.tr{top:10px;right:10px;border-left:0;border-bottom:0}
@@ -280,8 +280,6 @@ footer p{margin-bottom:1rem;color:#e8dcc6}
   .fields{padding:2rem 12%}
   .vcard{flex-basis:215px}
   .plate h2{font-size:.76rem}
-  .slider{aspect-ratio:16/8}
-  .om-glyph{font-size:2.4rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
@@ -636,3 +634,47 @@ footer .contact li a.maplink:hover{color:#1A0500}
 .star-dots span{position:absolute;border-radius:50%;background:var(--gold);opacity:.25;animation:nadi-twinkle 3.2s ease-in-out infinite}
 @keyframes nadi-twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.85;transform:scale(1.5)}}
 @media(max-width:1279px){.star-dots{display:none}}
+
+/* ---------- phone layout (≤600px) ---------- */
+@media(max-width:600px){
+  /* top bar: smaller, fewer lines */
+  .topbar{padding:.4rem 3vw;gap:.25rem .9rem;font-size:.85rem}
+  .topbar a{font-size:.85rem;gap:.3rem}
+  .langs{gap:.2rem}
+  .langs button{min-width:0;min-height:1.9rem;font-size:.8rem;padding:.1rem .6rem}
+
+  .plates{width:min(440px,100%)}
+  .wheel-bg{opacity:.5}
+
+  /* section rhythm */
+  section{padding:2.8rem 0}
+  .sec-title{margin-bottom:1.6rem}
+  .sec-title h1,.sec-title h2{font-size:1.35rem}
+
+  /* floating WhatsApp / call buttons: smaller so they cover less content */
+  .float{width:46px;height:46px;right:10px}
+  .float img{width:26px;height:26px}
+  .float.wa{bottom:72px}.float.ph{bottom:14px}
+
+  /* hero slider keeps the 3:2 frame on phones too */
+  .slider{aspect-ratio:3/2}
+}
+
+/* ---------- Om Namo Narayana: compact below 900px (phones, large phones, tablets) ---------- */
+@media(max-width:900px){
+  .mast-in{padding:.9rem 4% 1.4rem}
+  .om{margin-bottom:.7rem}
+  .om-glyph{font-size:clamp(1.1rem,3vw,1.5rem)}
+  .om-text{font-size:clamp(.66rem,1.6vw,.8rem);letter-spacing:.2em;padding-left:.2em;line-height:1.2}
+  .om-rule{width:min(150px,44vw);margin-top:.3rem}
+}
+
+/* hero slideshow: each photo fills the frame */
+.slider .slide{position:absolute;inset:0}
+.slider .slide-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* hero slider: keep the taller 3:2 frame on tablets and phones */
+@media(max-width:768px){.slider{aspect-ratio:3/2;width:100%}}
+
+/* contact-page labels (Address / Phone / E-mail) use the site heading font on every screen size */
+.prose .info-block strong,.prose .info-block b{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}

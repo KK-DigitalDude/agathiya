@@ -24,9 +24,10 @@ function Hero() {
     <div className="hero wrap">
       <div className="slider">
         <AnimatePresence mode="sync">
-          <motion.img key={i} src={slides[i]} alt={t('Sri Agathiya Siva Nadi')} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }} />
+          <motion.div key={i} className="slide" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
+            <img className="slide-fg" src={slides[i]} alt={t('Sri Agathiya Siva Nadi')} />
+          </motion.div>
         </AnimatePresence>
-        <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
         <div className="dots">
           {slides.map((_, k) => <button key={k} aria-label={t('Slide') + ' ' + (k + 1)} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}
         </div>
@@ -92,7 +93,7 @@ export default function Home() {
           <Reveal>
             <Leaf className="big">
               {about.map((a, i) => <p key={i}>{t(a)}</p>)}
-              <p>{t('Sivasamy Siva Nadi Astrology Center have the expert knowledge and genuine passion for Nadi Astrology. Feel Free to call us on')} <a href="tel:9443828187"><Phone>+91 9443828187</Phone></a> {t('anytime, Drop us an email at')} sriagathiyastrology@gmail.com</p>
+              <p>{t('Sivasamy Siva Nadi Astrology Center have the expert knowledge and genuine passion for Nadi Astrology. Feel Free to call us on')} <a href="tel:9443828187"><Phone>+91 9443828187</Phone></a> {t('anytime, Drop us an email at')} Iswariyasivasamy@gmail.com</p>
             </Leaf>
           </Reveal>
         </div>
