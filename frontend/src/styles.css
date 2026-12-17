@@ -700,3 +700,4 @@ footer .contact li a.maplink:hover{color:#1A0500}
 .sl-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sl-arrow.prev{left:12px}.sl-arrow.next{right:12px}
 @media(max-width:600px){.sl-arrow{width:36px;height:36px}.sl-arrow svg{width:18px;height:18px}.sl-arrow.prev{left:8px}.sl-arrow.next{right:8px}}
+.slider{cursor:pointer}.slider button{cursor:pointer}

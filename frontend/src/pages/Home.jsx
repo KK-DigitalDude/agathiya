@@ -29,6 +29,7 @@ function Hero() {
     if (!s) return
     const dx = e.clientX - s.x, dy = e.clientY - s.y
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+    else if (e.pointerType === 'mouse' && Math.abs(dx) < 8 && Math.abs(dy) < 8 && !e.target.closest('button')) go(1) // click anywhere on the photo = next
   }
   const key = (e) => { if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1) }
   return (
