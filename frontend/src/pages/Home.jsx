@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Visitors from '../components/Visitors.jsx'
 import Services from '../components/Services.jsx'
@@ -16,18 +16,36 @@ const SIGNS = '♈♉♊♋'
 function Hero() {
   const { t } = useLang()
   const [i, setI] = useState(0)
+  const start = useRef(null)
+  const n = slides.length
+  const go = (d) => setI((v) => (v + d + n) % n)
   useEffect(() => {
-    const t = setTimeout(() => setI((i + 1) % slides.length), 5500)
-    return () => clearTimeout(t)
-  }, [i])
+    const id = setTimeout(() => setI((v) => (v + 1) % n), 5500)
+    return () => clearTimeout(id)
+  }, [i, n])
+  const down = (e) => { start.current = { x: e.clientX, y: e.clientY } }
+  const up = (e) => {
+    const s = start.current; start.current = null
+    if (!s) return
+    const dx = e.clientX - s.x, dy = e.clientY - s.y
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+  }
+  const key = (e) => { if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1) }
   return (
     <div className="hero wrap">
-      <div className="slider">
+      <div className="slider" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={t('Sri Agathiya Siva Nadi')}
+        onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null }} onKeyDown={key}>
         <AnimatePresence mode="sync">
           <motion.div key={i} className="slide" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
-            <img className="slide-fg" src={slides[i]} alt={t('Sri Agathiya Siva Nadi')} />
+            <img className="slide-fg" src={slides[i]} alt={t('Sri Agathiya Siva Nadi')} draggable={false} />
           </motion.div>
         </AnimatePresence>
+        <button type="button" className="sl-arrow prev" aria-label={t('Previous slide')} onClick={() => go(-1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+        </button>
+        <button type="button" className="sl-arrow next" aria-label={t('Next slide')} onClick={() => go(1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+        </button>
         <div className="dots">
           {slides.map((_, k) => <button key={k} aria-label={t('Slide') + ' ' + (k + 1)} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}
         </div>
