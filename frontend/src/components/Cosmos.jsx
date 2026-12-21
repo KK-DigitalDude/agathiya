@@ -141,47 +141,38 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Carved-wood picture frame (scroll-work border): the whole photo sits inside, no cropping */
+/* Mandala portrait frame: lotus-petal halo, maroon + gold rings, round photo */
+const CX = 100, CY = 86.6
+const N = 16
+const step = 360 / N
+const petalOuter = 'M-8,-66 Q-17,-79 0,-91 Q17,-79 8,-66 Z'
+const petalInner = 'M-7,-64 Q-14,-73 0,-82 Q14,-73 7,-64 Z'
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
-  const scroll = 'M0,7 C3,1 11,0 11,5.5 C11,9.5 6,9.5 6,6 C6,4 9,3.6 9,5.6 M11,7.5 C15,12.5 19,11 22,7 M13,3.2 C15,1 18,1.6 19,3.4'
+  const rot = (i, off = 0) => `rotate(${i * step + off} ${CX} ${CY}) translate(${CX} ${CY})`
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
-        <linearGradient id={'w' + id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#9a5230" /><stop offset=".5" stopColor="#6d3219" /><stop offset="1" stopColor="#4a2012" />
-        </linearGradient>
-        <linearGradient id={'s' + id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#000" stopOpacity=".45" /><stop offset=".12" stopColor="#000" stopOpacity="0" />
-        </linearGradient>
-        <pattern id={'p' + id} width="22" height="14" patternUnits="userSpaceOnUse" x="24" y="4">
-          <g fill="none" strokeLinecap="round">
-            <path d={scroll} transform="translate(.7 .9)" stroke="#1d0a04" strokeWidth="1.6" />
-            <path d={scroll} stroke="#d9946a" strokeWidth="1.2" />
-          </g>
-        </pattern>
-        <pattern id={'q' + id} width="22" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(90 24 4)" x="24" y="4">
-          <g fill="none" strokeLinecap="round">
-            <path d={scroll} transform="translate(.7 .9)" stroke="#1d0a04" strokeWidth="1.6" />
-            <path d={scroll} stroke="#d9946a" strokeWidth="1.2" />
-          </g>
-        </pattern>
+        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r="57" /></clipPath>
       </defs>
-      <rect x="20" y="0" width="160" height="173" rx="3" fill="#000" opacity=".18" transform="translate(3 4)" />
-      <rect x="24" y="4" width="152" height="165" rx="2" fill={`url(#w${id})`} />
-      <rect x="24" y="4" width="152" height="14" fill={`url(#p${id})`} />
-      <rect x="24" y="155" width="152" height="14" fill={`url(#p${id})`} />
-      <rect x="24" y="18" width="14" height="137" fill={`url(#q${id})`} />
-      <rect x="162" y="18" width="14" height="137" fill={`url(#q${id})`} />
-      {[[31, 11], [169, 11], [31, 162], [169, 162]].map(([x, y], i) => (
-        <g key={i}><circle cx={x} cy={y} r="4.4" fill="#4a2012" stroke="#d9946a" strokeWidth=".8" /><circle cx={x} cy={y} r="1.6" fill="#d9946a" /></g>
+      {Array.from({ length: N }, (_, i) => (
+        <path key={'o' + i} d={petalOuter} transform={rot(i, step / 2)} fill="#f4e2c2" stroke="#b8860b" strokeWidth="1" strokeLinejoin="round" />
       ))}
-      <rect x="24" y="4" width="152" height="165" rx="2" fill="none" stroke="#e0a77f" strokeWidth=".8" opacity=".7" />
-      <rect x="37" y="17" width="126" height="139" fill="#2a1208" />
-      <rect x="38" y="18" width="124" height="137" fill="#1A0500" />
-      <image href={src} x="38" y="18" width="124" height="137" preserveAspectRatio="xMidYMid slice" />
-      <rect x="38" y="18" width="124" height="137" fill={`url(#s${id})`} />
-      <rect x="37.5" y="17.5" width="125" height="138" fill="none" stroke="#2a1208" strokeWidth="1.4" />
+      {Array.from({ length: N }, (_, i) => (
+        <g key={'i' + i} transform={rot(i)}>
+          <path d={petalInner} fill="#fbf0dc" stroke="#b8860b" strokeWidth="1" strokeLinejoin="round" />
+          <path d="M0,-66 V-77" stroke="#c9a24a" strokeWidth=".8" strokeLinecap="round" />
+          <circle cy="-95" r="1.5" fill="#8b1a2b" />
+        </g>
+      ))}
+      <circle cx={CX} cy={CY} r="64" fill="#fbf0dc" stroke="#b8860b" strokeWidth="1" />
+      <circle cx={CX} cy={CY} r="60.5" fill="none" stroke="#7a1020" strokeWidth="5.5" />
+      <circle cx={CX} cy={CY} r="57" fill="#1A0500" />
+      <image href={src} x={CX - 58} y={CY - 62} width="116" height="130" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
+      <circle cx={CX} cy={CY} r="57.6" fill="none" stroke="#d9a93a" strokeWidth="1.6" />
+      {[CX - 98, CX + 98].map((x, i) => (
+        <rect key={i} x={x - 5} y={CY - 5} width="10" height="10" transform={`rotate(45 ${x} ${CY})`} fill="#b3122b" stroke="#d9a93a" strokeWidth="1.2" />
+      ))}
     </svg>
   )
 }
