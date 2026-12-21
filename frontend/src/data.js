@@ -29,7 +29,7 @@ export const team = [
   { img: '/img/001.jpg', name: 'Sri Samy Sachithanantham', role: ['Great Grand Father'] },
   { img: '/img/002.jpg', name: 'Sri Arul Siva Arumugam', role: ['Grand Father'] },
   { img: '/img/sivasamy-pic.png', name: 'Guruji A.Sivasamy M.A, Ph.D', role: ['Father'] },
-  { img: '/img/iswariya-new.jpg', name: 'Sri. Iswariya sivasamy M.Sc', role: ['Cheif Advisor', '(D/O A.Sivasamy)'] },
+  { img: '/img/iswariya-portrait.jpg', name: 'Sri. Iswariya sivasamy M.Sc', role: ['Cheif Advisor', '(D/O A.Sivasamy)'] },
 ]
 
 export const about = [

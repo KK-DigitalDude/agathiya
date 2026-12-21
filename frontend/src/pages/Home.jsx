@@ -67,7 +67,7 @@ function Lineage() {
         <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}</SectionTitle>
         <Reveal className="badges">
           <img className="b-lang" src="/img/lang.png" alt="" />
-          <img className="b-orig" src="/img/original.png" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
+          <img className="b-orig" src="/img/heritage-badge.png" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
         </Reveal>
         <div className="lineage">
           {team.map((p, k) => (
