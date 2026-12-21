@@ -159,7 +159,7 @@ export function HexPortrait({ src, alt }) {
       <circle cx={CX} cy={CY} r={R * 0.95} fill="none" stroke="#1A0500" strokeWidth="1.4" strokeDasharray="0.1 4.2" strokeLinecap="round" />
       <g clipPath={`url(#c${id})`}>
         <rect width="200" height="173.2" fill="#1A0500" />
-        <image href={src} x="2" y="-14" width="196" height="220" preserveAspectRatio="xMidYMid slice" />
+        <image href={src} x="22" y="8.6" width="156" height="156" preserveAspectRatio="xMidYMid slice" />
       </g>
       <circle cx={CX} cy={CY} r={R * 0.9} fill="none" stroke="#f6dc8d" strokeWidth="1.4" />
       {studs.map(([dx, dy], i) => (
