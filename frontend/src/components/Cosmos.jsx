@@ -141,27 +141,29 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Hexagonal gold-framed portrait */
-const HEX = '50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6'
-export function HexPortrait({ src, alt, glyph }) {
+/* Round gold-framed portrait (ornate double ring with diamond studs) */
+const CX = 100, CY = 86.6, R = 86.6
+export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
+  const studs = [[0, -R], [R, 0], [0, R], [-R, 0]]
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
         <linearGradient id={'g' + id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6dc8d" /><stop offset=".45" stopColor="#8d6420" /><stop offset=".7" stopColor="#e3b64f" /><stop offset="1" stopColor="#fff1b8" />
         </linearGradient>
-        <clipPath id={'c' + id}><polygon points={HEX} transform="translate(100 86.6) scale(.93) translate(-100 -86.6)" /></clipPath>
+        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r={R * 0.9} /></clipPath>
       </defs>
-      <polygon className="hex-glow" points={HEX} transform="translate(100 86.6) scale(1.06) translate(-100 -86.6)" fill="none" stroke="#e3b64f" strokeWidth=".8" strokeDasharray="2 5" />
-      <polygon points={HEX} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
+      <circle className="hex-glow" cx={CX} cy={CY} r={R * 1.08} fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
+      <circle cx={CX} cy={CY} r={R} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
+      <circle cx={CX} cy={CY} r={R * 0.95} fill="none" stroke="#1A0500" strokeWidth="1.4" strokeDasharray="0.1 4.2" strokeLinecap="round" />
       <g clipPath={`url(#c${id})`}>
         <rect width="200" height="173.2" fill="#1A0500" />
-        <image href={src} x="6" y="-4" width="188" height="211" preserveAspectRatio="xMidYMid slice" />
+        <image href={src} x="2" y="-14" width="196" height="220" preserveAspectRatio="xMidYMid slice" />
       </g>
-      <polygon points={HEX} transform="translate(100 86.6) scale(.93) translate(-100 -86.6)" fill="none" stroke="#f6dc8d" strokeWidth="1.2" />
-      {[[50, 0], [150, 0], [200, 86.6], [150, 173.2], [50, 173.2], [0, 86.6]].map(([x, y], i) => (
-        <rect key={i} x={x - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1" />
+      <circle cx={CX} cy={CY} r={R * 0.9} fill="none" stroke="#f6dc8d" strokeWidth="1.4" />
+      {studs.map(([dx, dy], i) => (
+        <rect key={i} x={CX + dx - 5} y={CY + dy - 5} width="10" height="10" transform={`rotate(45 ${CX + dx} ${CY + dy})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.2" />
       ))}
     </svg>
   )
