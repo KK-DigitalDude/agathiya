@@ -119,7 +119,7 @@ section{padding:4.4rem 0;position:relative}
 
 /* ---------- lineage ---------- */
 .badges{display:flex;flex-direction:column;align-items:center;gap:1.8rem;margin-bottom:3.6rem}
-.b-orig{width:clamp(150px,22vw,200px);height:auto;border-radius:50%;filter:drop-shadow(0 0 24px #e3b64f77);animation:float 7s ease-in-out infinite}
+.b-orig{width:clamp(160px,24vw,230px);height:auto;border-radius:50%;filter:drop-shadow(0 0 24px #e3b64f77);animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .b-lang{width:min(100%,600px);height:auto;border:1px solid var(--gold);border-radius:6px;box-shadow:0 0 0 4px var(--night),0 0 0 5px var(--gold3)}
 .lineage{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}

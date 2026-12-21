@@ -141,26 +141,28 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Classic gold picture frame: the whole photo sits inside (no cropping) */
+/* Octagon gold frame (portrait, cut corners): the whole photo sits inside, no cropping */
+const oct = (x0, y0, x1, y1, c) => `M${x0 + c},${y0} H${x1 - c} L${x1},${y0 + c} V${y1 - c} L${x1 - c},${y1} H${x0 + c} L${x0},${y1 - c} V${y0 + c} Z`
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
-  const corners = [[22, 2], [178, 2], [22, 171], [178, 171]]
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
         <linearGradient id={'g' + id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6dc8d" /><stop offset=".45" stopColor="#8d6420" /><stop offset=".7" stopColor="#e3b64f" /><stop offset="1" stopColor="#fff1b8" />
         </linearGradient>
+        <clipPath id={'c' + id}><path d={oct(30, 10, 170, 163, 18)} /></clipPath>
       </defs>
-      <rect x="14" y="-6" width="172" height="189" rx="6" fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
-      <rect x="22" y="2" width="156" height="169" rx="4" fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
-      <rect x="29" y="9" width="142" height="155" fill="#1A0500" />
-      <rect x="31" y="11" width="138" height="151" fill="#fffaf0" />
-      <image href={src} x="31" y="11" width="138" height="151" preserveAspectRatio="xMidYMid meet" />
-      <rect x="31" y="11" width="138" height="151" fill="none" stroke="#f6dc8d" strokeWidth="1.3" />
-      <rect x="26" y="6" width="148" height="161" fill="none" stroke="#1A0500" strokeWidth="1" strokeDasharray="0.1 3.6" strokeLinecap="round" />
-      {corners.map(([x, y], i) => (
-        <rect key={i} x={x - 6} y={y - 6} width="12" height="12" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.3" />
+      <path d={oct(14, -6, 186, 179, 28)} fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
+      <path d={oct(22, 2, 178, 171, 24)} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" strokeLinejoin="round" />
+      <path d={oct(26, 6, 174, 167, 21)} fill="none" stroke="#1A0500" strokeWidth="1.1" strokeDasharray="0.1 3.8" strokeLinecap="round" />
+      <g clipPath={`url(#c${id})`}>
+        <rect x="30" y="10" width="140" height="153" fill="#1A0500" />
+        <image href={src} x="30" y="10" width="140" height="153" preserveAspectRatio="xMidYMid meet" />
+      </g>
+      <path d={oct(30, 10, 170, 163, 18)} fill="none" stroke="#f6dc8d" strokeWidth="1.3" strokeLinejoin="round" />
+      {[[100, 2], [100, 171], [22, 86.5], [178, 86.5]].map(([x, y], i) => (
+        <rect key={i} x={x - 5.5} y={y - 5.5} width="11" height="11" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.2" />
       ))}
     </svg>
   )
