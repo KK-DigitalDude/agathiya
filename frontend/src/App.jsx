@@ -1,10 +1,12 @@
-import React, { useEffect } from 'react'
+import React, { Suspense, lazy, useEffect } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { useLang } from './i18n/index.jsx'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
-import Page, { PageHero } from './pages/Page.jsx'
-import pages from './content/pages.json'
+import { PageHero } from './components/PageHero.jsx'
+import slugs from './content/slugs.json'
+
+const Page = lazy(() => import('./pages/Page.jsx'))
 
 function NotFound() {
   const { t } = useLang()
@@ -30,7 +32,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         {Object.entries(LANG_ROUTES).map(([slug, code]) => <Route key={slug} path={slug} element={<SwitchTo code={code} />} />)}
-        {Object.keys(pages).filter((slug) => !LANG_ROUTES[slug]).map((slug) => <Route key={slug} path={slug} element={<Page slug={slug} />} />)}
+        {slugs.filter((slug) => !LANG_ROUTES[slug]).map((slug) => <Route key={slug} path={slug} element={<Suspense fallback={null}><Page slug={slug} /></Suspense>} />)}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

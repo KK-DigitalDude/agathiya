@@ -94,8 +94,8 @@ export default function Home() {
   const { t, lang } = useLang()
   useEffect(() => {
     updateSeoMetadata({
-      title: t('Online Nadi Astrology in Chennai | Online Nadi Astrology'),
-      description: t("Authentic palm-leaf Nadi astrology by Guruji A. Sivasamy's family. Trusted by seekers in 16 countries. Call +91 9443828187."),
+      title: t('Nadi Astrology in Chennai – Online & Offline | Sivasamy Siva Nadi'),
+      description: t('Palm-leaf Nadi astrology in Chennai – in person at Medavakkam or online worldwide. 5 generations of Nadi heritage. Call +91 94438 28187.'),
       path: '/',
     })
   }, [lang])

@@ -2,25 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import pages from '../content/pages.json'
-import { Wheel, Reveal } from '../components/Cosmos.jsx'
+import { PageHero } from '../components/PageHero.jsx'
 import MessageForm from '../components/MessageForm.jsx'
 import Gallery from './Gallery.jsx'
 import { useLang } from '../i18n/index.jsx'
 import { descriptionFromHtml, updateSeoMetadata } from '../lib/seo.js'
 
 const SLOT = '<!--SLOT:contact-form-->'
-
-export function PageHero({ title }) {
-  return (
-    <div className="phero">
-      <Wheel className="phero-wheel" />
-      <div className="wrap">
-        <Reveal as="h1" y={18}>{title}</Reveal>
-        <div className="ornament" aria-hidden="true"><i /></div>
-      </div>
-    </div>
-  )
-}
 
 export default function Page({ slug }) {
   const page = pages[slug]
@@ -30,7 +18,7 @@ export default function Page({ slug }) {
 
   useEffect(() => {
     updateSeoMetadata({
-      title: `${t(page.title)} | ${t('Sri Agathiya Siva Nadi')}`,
+      title: `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`,
       description: descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
       path: `/${slug}`,
     })

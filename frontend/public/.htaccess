@@ -28,3 +28,11 @@
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 Options -Indexes
+
+# Always revalidate the HTML shell so new deployments show up immediately (hashed JS/CSS stay cached for a year)
+<FilesMatch "\.(html)$">
+  Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(ico|png|jpg|webp|svg)$">
+  Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
