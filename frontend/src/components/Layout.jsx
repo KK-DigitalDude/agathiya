@@ -28,7 +28,7 @@ function Masthead() {
     <header className="mast">
       <div className="topbar">
         <a href="tel:919443828187"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" /></svg> <Phone>+91 94438 28187</Phone></a>
-        <a href="mailto:Iswariyasivasamy@gmail.com"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.2L4.5 7v.1L12 12.4 19.5 7.1V7z" /></svg> Iswariyasivasamy@gmail.com</a>
+        <a href="mailto:Iswariyasivasamy@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.2" /><path d="M3.5 7.2l8.5 6.2 8.5-6.2" /></svg> Iswariyasivasamy@gmail.com</a>
         <LangSwitch />
       </div>
       <motion.div className="wheel-bg" style={{ rotate: rot }}><Wheel className="wheel" /></motion.div>
