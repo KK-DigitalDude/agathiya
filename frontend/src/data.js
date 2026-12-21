@@ -23,7 +23,7 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const slides = ['/img/home-slide-1.jpg', '/img/home-slide-2.jpg', '/img/home-slide-3.jpg', '/img/home-slide-4.jpg', '/img/home-slide-5.jpg']
+export const slides = ['/img/home-slide-5.jpg', '/img/home-slide-4.jpg', '/img/home-slide-3.jpg', '/img/home-slide-2.jpg', '/img/home-slide-1.jpg']
 
 export const team = [
   { img: '/img/001.jpg', name: 'Sri Samy Sachithanantham', role: ['Great Grand Father'] },
