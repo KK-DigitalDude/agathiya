@@ -701,3 +701,6 @@ footer .contact li a.maplink:hover{color:#1A0500}
 .sl-arrow.prev{left:12px}.sl-arrow.next{right:12px}
 @media(max-width:600px){.sl-arrow{width:36px;height:36px}.sl-arrow svg{width:18px;height:18px}.sl-arrow.prev{left:8px}.sl-arrow.next{right:8px}}
 .slider{cursor:pointer}.slider button{cursor:pointer}
+
+/* connector line: sits on the horizontal centre of the portrait frame (frame centre = 46.07% of its height) */
+.thread{top:calc(6px + (100% - 6px - 1.2rem) * .4607 - 1px);margin-top:0}
