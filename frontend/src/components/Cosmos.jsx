@@ -141,18 +141,18 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Mandala portrait frame: the frame artwork (public/img/mandala-frame.png) is laid over a round-cropped photo */
+/* Mandala portrait frame: the frame artwork (public/img/mandala-frame2.png) is laid over a round-cropped photo */
 const CX = 100, CY = 86.6
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
-        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r="67" /></clipPath>
+        <clipPath id={"c" + id}><circle cx={CX} cy={CY} r="68.5" /></clipPath>
       </defs>
-      <circle cx={CX} cy={CY} r="67" fill="#1A0500" />
-      <image href={src} x={CX - 67} y={CY - 72} width="134" height="150" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
-      <image href="/img/mandala-frame.png" x={CX - 97.9} y={CY - 95.7} width="195.8" height="191.4" preserveAspectRatio="none" />
+      <circle cx={CX} cy={CY} r="68.5" fill="#1A0500" />
+      <image href={src} x={CX - 68.5} y={CY - 74} width="137" height="154" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
+      <image href="/img/mandala-frame2.png" x={CX - 97.9} y={CY - 95.7} width="195.8" height="191.4" preserveAspectRatio="none" />
     </svg>
   )
 }
