@@ -28,7 +28,7 @@ function Masthead() {
     <header className="mast">
       <div className="topbar">
         <a href="tel:919443828187"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" /></svg> <Phone>+91 94438 28187</Phone></a>
-        <a href="mailto:Iswariyasivasamy@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.2" /><path d="M3.5 7.2l8.5 6.2 8.5-6.2" /></svg> Iswariyasivasamy@gmail.com</a>
+        <a href="mailto:iswariyasivasamy@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.2" /><path d="M3.5 7.2l8.5 6.2 8.5-6.2" /></svg> iswariyasivasamy@gmail.com</a>
         <LangSwitch />
       </div>
       <motion.div className="wheel-bg" style={{ rotate: rot }}><Wheel className="wheel" /></motion.div>
@@ -77,7 +77,7 @@ function Footer() {
             <h3>{t('Contact Us')}</h3>
             <ul className="contact">
               <li><b>{t('Our Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')} {t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a className="maplink" href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>{t('Location')}<span aria-hidden="true">↗</span></a></li>
-              <li>{t('Email')} :<br />Iswariyasivasamy@gmail.com</li>
+              <li>{t('Email')} :<br />iswariyasivasamy@gmail.com</li>
               <li>{t('Mobile')} :<br /><Phone>(+91) 9443828187</Phone><br /><Phone>(+91) 74023 27303</Phone></li>
             </ul>
           </div>

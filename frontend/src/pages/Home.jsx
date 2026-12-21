@@ -112,7 +112,7 @@ export default function Home() {
           <Reveal>
             <Leaf className="big">
               {about.map((a, i) => <p key={i}>{t(a)}</p>)}
-              <p>{t('Sivasamy Siva Nadi Astrology Center have the expert knowledge and genuine passion for Nadi Astrology. Feel Free to call us on')} <a href="tel:9443828187"><Phone>+91 9443828187</Phone></a> {t('anytime, Drop us an email at')} Iswariyasivasamy@gmail.com</p>
+              <p>{t('Sivasamy Siva Nadi Astrology Center have the expert knowledge and genuine passion for Nadi Astrology. Feel Free to call us on')} <a href="tel:9443828187"><Phone>+91 9443828187</Phone></a> {t('anytime, Drop us an email at')} iswariyasivasamy@gmail.com</p>
             </Leaf>
           </Reveal>
         </div>
