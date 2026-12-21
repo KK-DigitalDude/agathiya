@@ -141,18 +141,29 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Mandala portrait frame: the frame artwork (public/img/mandala-frame2.png) is laid over a round-cropped photo */
+/* Simple round portrait frame: big photo, slim gold / maroon / gold rings, small diamond studs */
 const CX = 100, CY = 86.6
+const R = 80 // photo radius
+const K = R / 68.5
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
-        <clipPath id={"c" + id}><circle cx={CX} cy={CY} r="68.5" /></clipPath>
+        <linearGradient id={'g' + id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6dc8d" /><stop offset=".5" stopColor="#b8860b" /><stop offset="1" stopColor="#f2c572" />
+        </linearGradient>
+        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r={R} /></clipPath>
       </defs>
-      <circle cx={CX} cy={CY} r="68.5" fill="#1A0500" />
-      <image href={src} x={CX - 68.5} y={CY - 74} width="137" height="154" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
-      <image href="/img/mandala-frame2.png" x={CX - 97.9} y={CY - 95.7} width="195.8" height="191.4" preserveAspectRatio="none" />
+      <circle cx={CX} cy={CY} r={R + 11} fill="none" stroke="#c9a24a" strokeWidth=".7" strokeDasharray="0.1 3.2" strokeLinecap="round" opacity=".8" />
+      <circle cx={CX} cy={CY} r={R + 5.5} fill="none" stroke={`url(#g${id})`} strokeWidth="7" />
+      <circle cx={CX} cy={CY} r={R + 5.5} fill="none" stroke="#7a1020" strokeWidth="3.2" />
+      <circle cx={CX} cy={CY} r={R} fill="#1A0500" />
+      <image href={src} x={CX - R} y={CY - R - 5.5 * K} width={137 * K} height={154 * K} preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
+      <circle cx={CX} cy={CY} r={R + 0.6} fill="none" stroke="#f6dc8d" strokeWidth="1.3" />
+      {[-1, 1].map((d) => (
+        <rect key={d} x={CX + d * (R + 14) - 4.5} y={CY - 4.5} width="9" height="9" transform={`rotate(45 ${CX + d * (R + 14)} ${CY})`} fill="#b3122b" stroke="#d9a93a" strokeWidth="1" />
+      ))}
     </svg>
   )
 }
