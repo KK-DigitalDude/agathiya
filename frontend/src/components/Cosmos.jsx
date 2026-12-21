@@ -141,29 +141,47 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Octagon gold frame (portrait, cut corners): the whole photo sits inside, no cropping */
-const oct = (x0, y0, x1, y1, c) => `M${x0 + c},${y0} H${x1 - c} L${x1},${y0 + c} V${y1 - c} L${x1 - c},${y1} H${x0 + c} L${x0},${y1 - c} V${y0 + c} Z`
+/* Carved-wood picture frame (scroll-work border): the whole photo sits inside, no cropping */
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
+  const scroll = 'M0,7 C3,1 11,0 11,5.5 C11,9.5 6,9.5 6,6 C6,4 9,3.6 9,5.6 M11,7.5 C15,12.5 19,11 22,7 M13,3.2 C15,1 18,1.6 19,3.4'
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
-        <linearGradient id={'g' + id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6dc8d" /><stop offset=".45" stopColor="#8d6420" /><stop offset=".7" stopColor="#e3b64f" /><stop offset="1" stopColor="#fff1b8" />
+        <linearGradient id={'w' + id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#9a5230" /><stop offset=".5" stopColor="#6d3219" /><stop offset="1" stopColor="#4a2012" />
         </linearGradient>
-        <clipPath id={'c' + id}><path d={oct(30, 10, 170, 163, 18)} /></clipPath>
+        <linearGradient id={'s' + id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity=".45" /><stop offset=".12" stopColor="#000" stopOpacity="0" />
+        </linearGradient>
+        <pattern id={'p' + id} width="22" height="14" patternUnits="userSpaceOnUse" x="24" y="4">
+          <g fill="none" strokeLinecap="round">
+            <path d={scroll} transform="translate(.7 .9)" stroke="#1d0a04" strokeWidth="1.6" />
+            <path d={scroll} stroke="#d9946a" strokeWidth="1.2" />
+          </g>
+        </pattern>
+        <pattern id={'q' + id} width="22" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(90 24 4)" x="24" y="4">
+          <g fill="none" strokeLinecap="round">
+            <path d={scroll} transform="translate(.7 .9)" stroke="#1d0a04" strokeWidth="1.6" />
+            <path d={scroll} stroke="#d9946a" strokeWidth="1.2" />
+          </g>
+        </pattern>
       </defs>
-      <path d={oct(14, -6, 186, 179, 28)} fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
-      <path d={oct(22, 2, 178, 171, 24)} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" strokeLinejoin="round" />
-      <path d={oct(26, 6, 174, 167, 21)} fill="none" stroke="#1A0500" strokeWidth="1.1" strokeDasharray="0.1 3.8" strokeLinecap="round" />
-      <g clipPath={`url(#c${id})`}>
-        <rect x="30" y="10" width="140" height="153" fill="#1A0500" />
-        <image href={src} x="30" y="10" width="140" height="153" preserveAspectRatio="xMidYMid meet" />
-      </g>
-      <path d={oct(30, 10, 170, 163, 18)} fill="none" stroke="#f6dc8d" strokeWidth="1.3" strokeLinejoin="round" />
-      {[[100, 2], [100, 171], [22, 86.5], [178, 86.5]].map(([x, y], i) => (
-        <rect key={i} x={x - 5.5} y={y - 5.5} width="11" height="11" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.2" />
+      <rect x="20" y="0" width="160" height="173" rx="3" fill="#000" opacity=".18" transform="translate(3 4)" />
+      <rect x="24" y="4" width="152" height="165" rx="2" fill={`url(#w${id})`} />
+      <rect x="24" y="4" width="152" height="14" fill={`url(#p${id})`} />
+      <rect x="24" y="155" width="152" height="14" fill={`url(#p${id})`} />
+      <rect x="24" y="18" width="14" height="137" fill={`url(#q${id})`} />
+      <rect x="162" y="18" width="14" height="137" fill={`url(#q${id})`} />
+      {[[31, 11], [169, 11], [31, 162], [169, 162]].map(([x, y], i) => (
+        <g key={i}><circle cx={x} cy={y} r="4.4" fill="#4a2012" stroke="#d9946a" strokeWidth=".8" /><circle cx={x} cy={y} r="1.6" fill="#d9946a" /></g>
       ))}
+      <rect x="24" y="4" width="152" height="165" rx="2" fill="none" stroke="#e0a77f" strokeWidth=".8" opacity=".7" />
+      <rect x="37" y="17" width="126" height="139" fill="#2a1208" />
+      <rect x="38" y="18" width="124" height="137" fill="#1A0500" />
+      <image href={src} x="38" y="18" width="124" height="137" preserveAspectRatio="xMidYMid meet" />
+      <rect x="38" y="18" width="124" height="137" fill={`url(#s${id})`} />
+      <rect x="37.5" y="17.5" width="125" height="138" fill="none" stroke="#2a1208" strokeWidth="1.4" />
     </svg>
   )
 }
