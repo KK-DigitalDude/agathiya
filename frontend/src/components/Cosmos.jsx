@@ -141,29 +141,31 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Round gold-framed portrait (ornate double ring with diamond studs) */
-const CX = 100, CY = 86.6, R = 86.6
+/* Temple-arch gold-framed portrait: the whole photo sits inside the frame (no cropping) */
+const arch = (x0, x1, top, bot) => {
+  const r = (x1 - x0) / 2
+  return `M${x0},${bot} V${top + r} A${r},${r} 0 0 1 ${x1},${top + r} V${bot} Z`
+}
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
-  const studs = [[0, -R], [R, 0], [0, R], [-R, 0]]
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
         <linearGradient id={'g' + id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6dc8d" /><stop offset=".45" stopColor="#8d6420" /><stop offset=".7" stopColor="#e3b64f" /><stop offset="1" stopColor="#fff1b8" />
         </linearGradient>
-        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r={R * 0.9} /></clipPath>
+        <clipPath id={'c' + id}><path d={arch(31, 169, 10, 163)} /></clipPath>
       </defs>
-      <circle className="hex-glow" cx={CX} cy={CY} r={R * 1.08} fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
-      <circle cx={CX} cy={CY} r={R} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" />
-      <circle cx={CX} cy={CY} r={R * 0.95} fill="none" stroke="#1A0500" strokeWidth="1.4" strokeDasharray="0.1 4.2" strokeLinecap="round" />
+      <path d={arch(14, 186, -6, 176)} fill="none" stroke="#e3b64f" strokeWidth=".9" strokeDasharray="1.5 5" strokeLinecap="round" />
+      <path d={arch(24, 176, 3, 170)} fill={`url(#g${id})`} stroke="#1A0500" strokeWidth="3" strokeLinejoin="round" />
+      <path d={arch(28, 172, 7, 166)} fill="none" stroke="#1A0500" strokeWidth="1.2" strokeDasharray="0.1 4" strokeLinecap="round" />
       <g clipPath={`url(#c${id})`}>
-        <rect width="200" height="173.2" fill="#1A0500" />
-        <image href={src} x="22" y="8.6" width="156" height="156" preserveAspectRatio="xMidYMid slice" />
+        <rect x="25" y="0" width="150" height="175" fill="#1A0500" />
+        <image href={src} x="31" y="10" width="138" height="153" preserveAspectRatio="xMidYMid meet" />
       </g>
-      <circle cx={CX} cy={CY} r={R * 0.9} fill="none" stroke="#f6dc8d" strokeWidth="1.4" />
-      {studs.map(([dx, dy], i) => (
-        <rect key={i} x={CX + dx - 5} y={CY + dy - 5} width="10" height="10" transform={`rotate(45 ${CX + dx} ${CY + dy})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.2" />
+      <path d={arch(31, 169, 10, 163)} fill="none" stroke="#f6dc8d" strokeWidth="1.3" />
+      {[[100, 1], [24, 170], [176, 170]].map(([x, y], i) => (
+        <rect key={i} x={x - 5} y={y - 5} width="10" height="10" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1.2" />
       ))}
     </svg>
   )
