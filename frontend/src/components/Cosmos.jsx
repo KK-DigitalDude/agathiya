@@ -179,7 +179,7 @@ export function HexPortrait({ src, alt }) {
       <rect x="24" y="4" width="152" height="165" rx="2" fill="none" stroke="#e0a77f" strokeWidth=".8" opacity=".7" />
       <rect x="37" y="17" width="126" height="139" fill="#2a1208" />
       <rect x="38" y="18" width="124" height="137" fill="#1A0500" />
-      <image href={src} x="38" y="18" width="124" height="137" preserveAspectRatio="xMidYMid meet" />
+      <image href={src} x="38" y="18" width="124" height="137" preserveAspectRatio="xMidYMid slice" />
       <rect x="38" y="18" width="124" height="137" fill={`url(#s${id})`} />
       <rect x="37.5" y="17.5" width="125" height="138" fill="none" stroke="#2a1208" strokeWidth="1.4" />
     </svg>
