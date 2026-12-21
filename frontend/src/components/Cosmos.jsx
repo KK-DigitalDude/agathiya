@@ -141,38 +141,18 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Mandala portrait frame: lotus-petal halo, maroon + gold rings, round photo */
+/* Mandala portrait frame: the frame artwork (public/img/mandala-frame.png) is laid over a round-cropped photo */
 const CX = 100, CY = 86.6
-const N = 16
-const step = 360 / N
-const petalOuter = 'M-8,-66 Q-17,-79 0,-91 Q17,-79 8,-66 Z'
-const petalInner = 'M-7,-64 Q-14,-73 0,-82 Q14,-73 7,-64 Z'
 export function HexPortrait({ src, alt }) {
   const id = useId().replace(/:/g, '')
-  const rot = (i, off = 0) => `rotate(${i * step + off} ${CX} ${CY}) translate(${CX} ${CY})`
   return (
     <svg className="hex" viewBox="-12 -12 224 214" role="img" aria-label={alt}>
       <defs>
-        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r="57" /></clipPath>
+        <clipPath id={'c' + id}><circle cx={CX} cy={CY} r="67" /></clipPath>
       </defs>
-      {Array.from({ length: N }, (_, i) => (
-        <path key={'o' + i} d={petalOuter} transform={rot(i, step / 2)} fill="#f4e2c2" stroke="#b8860b" strokeWidth="1" strokeLinejoin="round" />
-      ))}
-      {Array.from({ length: N }, (_, i) => (
-        <g key={'i' + i} transform={rot(i)}>
-          <path d={petalInner} fill="#fbf0dc" stroke="#b8860b" strokeWidth="1" strokeLinejoin="round" />
-          <path d="M0,-66 V-77" stroke="#c9a24a" strokeWidth=".8" strokeLinecap="round" />
-          <circle cy="-95" r="1.5" fill="#8b1a2b" />
-        </g>
-      ))}
-      <circle cx={CX} cy={CY} r="64" fill="#fbf0dc" stroke="#b8860b" strokeWidth="1" />
-      <circle cx={CX} cy={CY} r="60.5" fill="none" stroke="#7a1020" strokeWidth="5.5" />
-      <circle cx={CX} cy={CY} r="57" fill="#1A0500" />
-      <image href={src} x={CX - 58} y={CY - 62} width="116" height="130" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
-      <circle cx={CX} cy={CY} r="57.6" fill="none" stroke="#d9a93a" strokeWidth="1.6" />
-      {[CX - 98, CX + 98].map((x, i) => (
-        <rect key={i} x={x - 5} y={CY - 5} width="10" height="10" transform={`rotate(45 ${x} ${CY})`} fill="#b3122b" stroke="#d9a93a" strokeWidth="1.2" />
-      ))}
+      <circle cx={CX} cy={CY} r="67" fill="#1A0500" />
+      <image href={src} x={CX - 67} y={CY - 72} width="134" height="150" preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
+      <image href="/img/mandala-frame.png" x={CX - 97.9} y={CY - 95.7} width="195.8" height="191.4" preserveAspectRatio="none" />
     </svg>
   )
 }
