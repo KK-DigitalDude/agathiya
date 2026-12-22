@@ -704,3 +704,7 @@ footer .contact li a.maplink:hover{color:#1A0500}
 
 /* connector line: sits on the horizontal centre of the portrait frame (frame centre = 46.07% of its height) */
 .thread{top:calc(6px + (100% - 6px - 1.2rem) * .4607 - 1px);margin-top:0}
+
+/* keeps the footer below the fold while a page chunk loads (no flash of the footer banner) */
+.route-wait{min-height:100vh}
+.h1-sub{display:block;margin-top:.5rem;font-size:.52em;font-weight:600;letter-spacing:.14em;color:var(--kumkum)}

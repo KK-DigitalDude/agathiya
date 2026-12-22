@@ -36,7 +36,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         {Object.entries(LANG_ROUTES).map(([slug, code]) => <Route key={slug} path={slug} element={<SwitchTo code={code} />} />)}
-        {slugs.filter((slug) => !LANG_ROUTES[slug]).map((slug) => <Route key={slug} path={slug} element={<Suspense fallback={null}><Page slug={slug} /></Suspense>} />)}
+        {slugs.filter((slug) => !LANG_ROUTES[slug]).map((slug) => <Route key={slug} path={slug} element={<Suspense fallback={<div className="route-wait" aria-hidden="true" />}><Page slug={slug} /></Suspense>} />)}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

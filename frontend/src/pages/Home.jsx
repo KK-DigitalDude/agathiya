@@ -64,7 +64,7 @@ function Lineage() {
       <Olai side="right" pos="mid" />
       <Thumb side="left" pos="mid" />
       <div className="wrap">
-        <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}</SectionTitle>
+        <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}<span className="h1-sub">{t('Nadi Astrology in Chennai')}</span></SectionTitle>
         <Reveal className="badges">
           <img className="b-lang" src="/img/lang.png" alt="" loading="lazy" decoding="async" />
           <img className="b-orig" src="/img/heritage-badge.png" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
