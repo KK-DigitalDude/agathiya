@@ -38,7 +38,7 @@ function Hero() {
         onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null }} onKeyDown={key}>
         <AnimatePresence mode="sync">
           <motion.div key={i} className="slide" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
-            <img className="slide-fg" src={slides[i]} alt={t('Sri Agathiya Siva Nadi')} draggable={false} />
+            <img className="slide-fg" src={slides[i]} alt={`${t('Nadi astrology at Sivasamy Siva Nadi Astrology Center, Chennai')} ${i + 1}`} draggable={false} />
           </motion.div>
         </AnimatePresence>
         <button type="button" className="sl-arrow prev" aria-label={t('Previous slide')} onClick={() => go(-1)}>
@@ -66,8 +66,8 @@ function Lineage() {
       <div className="wrap">
         <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}</SectionTitle>
         <Reveal className="badges">
-          <img className="b-lang" src="/img/lang.png" alt="" />
-          <img className="b-orig" src="/img/heritage-badge.png" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
+          <img className="b-lang" src="/img/lang.png" alt="" loading="lazy" decoding="async" />
+          <img className="b-orig" src="/img/heritage-badge.png" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
         </Reveal>
         <div className="lineage">
           {team.map((p, k) => (
@@ -94,9 +94,10 @@ export default function Home() {
   const { t, lang } = useLang()
   useEffect(() => {
     updateSeoMetadata({
-      title: t('Nadi Astrology in Chennai – Online & Offline | Sivasamy Siva Nadi'),
+      title: t('Nadi Astrology in Chennai | Sivasamy Siva Nadi Astrology Center'),
       description: t('Palm-leaf Nadi astrology in Chennai – in person at Medavakkam or online worldwide. 5 generations of Nadi heritage. Call +91 94438 28187.'),
       path: '/',
+      crumbs: null,
     })
   }, [lang])
   return (

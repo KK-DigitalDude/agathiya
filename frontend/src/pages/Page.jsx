@@ -7,6 +7,7 @@ import MessageForm from '../components/MessageForm.jsx'
 import Gallery from './Gallery.jsx'
 import { useLang } from '../i18n/index.jsx'
 import { descriptionFromHtml, updateSeoMetadata } from '../lib/seo.js'
+import seo from '../content/seo.json'
 
 const SLOT = '<!--SLOT:contact-form-->'
 
@@ -17,10 +18,13 @@ export default function Page({ slug }) {
   const [slot, setSlot] = useState(null)
 
   useEffect(() => {
+    const custom = lang === 'en' ? seo[slug] : null
     updateSeoMetadata({
-      title: `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`,
-      description: descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
+      title: custom ? custom.title : `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`,
+      description: custom ? custom.description : descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
       path: `/${slug}`,
+      noindex: !!(seo[slug] && seo[slug].noindex),
+      crumbs: [{ name: 'Home', path: '/' }, { name: page.title, path: `/${slug}` }],
     })
     setSlot(document.getElementById('slot-contact-form'))
   }, [page, slug, lang])

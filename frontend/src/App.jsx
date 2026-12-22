@@ -5,11 +5,15 @@ import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import { PageHero } from './components/PageHero.jsx'
 import slugs from './content/slugs.json'
+import { updateSeoMetadata } from './lib/seo.js'
 
 const Page = lazy(() => import('./pages/Page.jsx'))
 
 function NotFound() {
   const { t } = useLang()
+  useEffect(() => {
+    updateSeoMetadata({ title: 'Page not found | Sivasamy Siva Nadi Astrology Center', description: 'This page could not be found.', path: '/', noindex: true })
+  }, [])
   return (
     <>
       <PageHero title={t('Page not found')} />

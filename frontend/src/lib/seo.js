@@ -12,7 +12,19 @@ function setMeta(selector, attribute, value, content) {
   element.content = content
 }
 
-export function updateSeoMetadata({ title, description, path }) {
+export function setJsonLd(id, data) {
+  let el = document.getElementById(id)
+  if (!data) { if (el) el.remove(); return }
+  if (!el) {
+    el = document.createElement('script')
+    el.type = 'application/ld+json'
+    el.id = id
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(data)
+}
+
+export function updateSeoMetadata({ title, description, path, noindex = false, crumbs }) {
   const url = new URL(path, `${SITE_URL}/`).href
   document.title = title
 
@@ -21,6 +33,12 @@ export function updateSeoMetadata({ title, description, path }) {
   canonical.href = url
   if (!canonical.parentNode) document.head.appendChild(canonical)
 
+  setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
+  setJsonLd('ld-breadcrumb', crumbs ? {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, `${SITE_URL}/`).href })),
+  } : null)
   setMeta('meta[name="description"]', 'name', 'description', description)
   setMeta('meta[property="og:title"]', 'property', 'og:title', title)
   setMeta('meta[property="og:description"]', 'property', 'og:description', description)

@@ -1,12 +1,35 @@
-# SPA routing + caching for cPanel (Apache)
+# ---------- Sivasamy Siva Nadi — cPanel / Apache ----------
+# 1) Force https and the non-www host (enable AutoSSL in cPanel first)
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://iswariyasivasamy.com%{REQUEST_URI} [L,R=301]
+
+  # direct visits to /about-nadi.html go to the clean URL (index.html is left alone)
+  RewriteCond %{THE_REQUEST} \s/+(?!index\.html)([A-Za-z0-9_-]+)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 2) /about-nadi -> about-nadi.html (static page with its own title/description for search engines)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([A-Za-z0-9_-]+)/?$ /$1.html [L]
+
+  # 3) Single-page-app fallback
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]+$
   RewriteRule . /index.html [L]
 </IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/manifest+json image/svg+xml text/xml application/xml
+</IfModule>
+
+# Caching
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 1 year"
@@ -16,23 +39,18 @@
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
-</IfModule>
-
-# Basic security headers
 <IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(ico|png|jpg|webp|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 Options -Indexes
-
-# Always revalidate the HTML shell so new deployments show up immediately (hashed JS/CSS stay cached for a year)
-<FilesMatch "\.(html)$">
-  Header set Cache-Control "no-cache, must-revalidate"
-</FilesMatch>
-<FilesMatch "\.(ico|png|jpg|webp|svg)$">
-  Header set Cache-Control "public, max-age=2592000"
-</FilesMatch>
+ErrorDocument 404 /index.html

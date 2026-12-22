@@ -40,7 +40,7 @@ function Masthead() {
         </motion.div>
         <div className="plates">
           <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.2, ease: 'easeOut' }}>
-            <Link to="/" className="logo"><img src="/img/logo-banner.png" alt={t('Sivasamy Siva Nadi Astrology Center')} /></Link>
+            <Link to="/" className="logo"><img src="/img/logo-banner.png" width="1200" height="357" fetchpriority="high" alt={t('Sivasamy Siva Nadi Astrology Center')} /></Link>
           </motion.div>
         </div>
       </div>
