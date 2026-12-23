@@ -83,7 +83,8 @@ function Footer() {
           </div>
         </div>
       </footer>
-      <div className="copy">{t('Copyright @')} <Phone>2026</Phone> {t('Sri Agathiya Siva Nadi. All Rights Reserved. Powered by')} <a href="https://digital-dude.com/" target="_blank" rel="noopener noreferrer">Digital Dude</a></div>
+      <div className="copy">
+        <div className="legal-links"><Link to="/privacy-policy">{t('Privacy Policy')}</Link><span aria-hidden="true"> · </span><Link to="/terms-and-conditions">{t('Terms & Conditions')}</Link></div>{t('Copyright @')} <Phone>2026</Phone> {t('Sri Agathiya Siva Nadi. All Rights Reserved. Powered by')} <a href="https://digital-dude.com/" target="_blank" rel="noopener noreferrer">Digital Dude</a></div>
     </>
   )
 }

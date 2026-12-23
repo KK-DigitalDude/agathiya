@@ -708,3 +708,16 @@ footer .contact li a.maplink:hover{color:#1A0500}
 /* keeps the footer below the fold while a page chunk loads (no flash of the footer banner) */
 .route-wait{min-height:100vh}
 .h1-sub{display:block;margin-top:.5rem;font-size:.52em;font-weight:600;letter-spacing:.14em;color:var(--kumkum)}
+
+/* legal pages + footer links */
+.legal-links{margin-bottom:.5rem;font-size:.95rem}
+.legal-links a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.legal-links a:hover{color:#fff}
+.prose .legal{max-width:880px;margin:0 auto}
+.prose .legal h2{font-size:1.25rem;margin:2rem 0 .7rem;text-transform:none;letter-spacing:.02em}
+.prose .legal p,.prose .legal li{line-height:1.8}
+.prose .legal ul{margin:.4rem 0 1rem 1.3rem}
+.prose .legal li{margin-bottom:.45rem}
+.prose .legal a{color:var(--kumkum);text-decoration:underline;text-underline-offset:3px}
+.legal-date{color:#7a5a30;font-size:.95rem;margin-bottom:1rem}
+.legal-box{background:#fff7e8;border:1px solid rgba(184,134,11,.45);border-left:4px solid var(--saffron);border-radius:6px;padding:1rem 1.2rem;margin:1rem 0 1.5rem;line-height:1.7}
