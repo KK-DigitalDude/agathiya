@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useLayoutEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Nav from './Nav.jsx'
@@ -93,7 +93,13 @@ export default function Layout() {
   const { pathname } = useLocation()
   const { t } = useLang()
   const waLink = 'https://api.whatsapp.com/send?phone=' + WA_NUMBER + '&text=' + encodeURIComponent(t(WA_TEXT))
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' }) }, [pathname])
+  // New page = start at the top immediately (no visible scrolling), even though the site smooth-scrolls elsewhere.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    root.style.scrollBehavior = ''
+  }, [pathname])
   return (
     <>
       <Sky />
