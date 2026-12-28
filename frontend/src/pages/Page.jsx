@@ -43,7 +43,10 @@ export default function Page({ slug }) {
       <PageHero title={t(page.title)} />
       <section className="inner">
         {slug === 'gallery' ? (
-          <Gallery />
+          <>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+            <Gallery />
+          </>
         ) : (
           <div className={'prose ' + (page.cls || '')} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
         )}

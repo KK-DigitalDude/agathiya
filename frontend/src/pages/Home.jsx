@@ -94,7 +94,7 @@ export default function Home() {
   const { t, lang } = useLang()
   useEffect(() => {
     updateSeoMetadata({
-      title: t('Nadi Astrology in Chennai | Sivasamy Siva Nadi Astrology Center'),
+      title: t('Nadi Astrology in Chennai | Sivasamy Siva Nadi Astrology'),
       description: t('Palm-leaf Nadi astrology in Chennai – in person at Medavakkam or online worldwide. 5 generations of Nadi heritage. Call +91 94438 28187.'),
       path: '/',
       crumbs: null,

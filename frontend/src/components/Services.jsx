@@ -22,7 +22,7 @@ export default function Services() {
           transition={{ duration: 0.8, delay: (i % 4) * 0.09, ease: [0.2, 0.7, 0.2, 1] }}
         >
           <span className="sframe">
-            <span className="sphoto"><img src={s.img} alt="" loading="lazy" /><span className="snum num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></span>
+            <span className="sphoto"><img src={s.img} alt={`${t(s.title)} – Sivasamy Siva Nadi, Chennai`} loading="lazy" decoding="async" /><span className="snum num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></span>
             <span className="sbody">
               <h3>{t(s.title)}</h3>
               <span className="cta">{t('Read more')}<svg viewBox="0 0 24 10" width="24" height="10" aria-hidden="true"><path d="M0 5h22M18 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg></span>
