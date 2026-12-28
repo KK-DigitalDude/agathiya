@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://iswariyasivasamy.com'
+import { SITE_URL, urlLang, localize, absolute, alternates } from '../i18n/urls.js'
 
 const SHARE_IMAGE = `${SITE_URL}/img/og-image-v3.jpg`
 
@@ -25,7 +25,15 @@ export function setJsonLd(id, data) {
 }
 
 export function updateSeoMetadata({ title, description, path, noindex = false, crumbs }) {
-  const url = new URL(path, `${SITE_URL}/`).href
+  const lang = urlLang(window.location.pathname)
+  const here = (p) => absolute(localize(p, lang))
+  const url = here(path)
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
+  if (!noindex) for (const a of alternates(path)) {
+    const el = document.createElement('link')
+    el.rel = 'alternate'; el.hreflang = a.hreflang; el.href = a.href
+    document.head.appendChild(el)
+  }
   document.title = title
 
   const canonical = document.head.querySelector('link[rel="canonical"]') || document.createElement('link')
@@ -37,7 +45,7 @@ export function updateSeoMetadata({ title, description, path, noindex = false, c
   setJsonLd('ld-breadcrumb', crumbs ? {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, `${SITE_URL}/`).href })),
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: here(c.path) })),
   } : null)
   setMeta('meta[name="description"]', 'name', 'description', description)
   setMeta('meta[property="og:title"]', 'property', 'og:title', title)

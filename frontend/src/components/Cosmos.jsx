@@ -1,5 +1,4 @@
-import React, { useId, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useId, useMemo, useRef } from 'react'
 
 const SIGNS = '♈♉♊♋♌♍♎♏♐♑♒♓'
 const PLANETS = ['☉', '☽', '♂', '☿', '♃', '♀', '♄', '☊', '☋']
@@ -109,12 +108,24 @@ export function Sky() {
   )
 }
 
-export function Reveal({ children, delay = 0, y = 36, className = '', as = 'div', ...rest }) {
-  const M = motion[as]
+// Content is visible by default (so it is readable in the pre-rendered HTML). Only elements that start
+// below the screen are hidden after load and then faded in as they scroll into view.
+export function Reveal({ children, delay = 0, y = 36, className = '', as: Tag = 'div', style, ...rest }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || el.getBoundingClientRect().top < window.innerHeight) return
+    el.dataset.rv = 'wait'
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.dataset.rv = 'in'; io.disconnect() }
+    }, { rootMargin: '0px 0px -60px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
-    <M className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-70px' }} transition={{ duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] }} {...rest}>
+    <Tag ref={ref} className={className} style={{ '--rv-delay': delay + 's', '--rv-y': y + 'px', ...style }} {...rest}>
       {children}
-    </M>
+    </Tag>
   )
 }
 
@@ -141,7 +152,7 @@ export function Leaf({ children, className = '', tilt = 0, ...rest }) {
   )
 }
 
-/* Portrait frame: the frame artwork (public/img/portrait-frame.png) is laid over a round-cropped photo */
+/* Portrait frame: the frame artwork (public/img/portrait-frame.webp) is laid over a round-cropped photo */
 const CX = 100, CY = 86.6
 const R = 81 // photo radius (tucks under the frame's gold ring)
 const K = R / 68.5
@@ -155,7 +166,7 @@ export function HexPortrait({ src, alt }) {
       </defs>
       <circle cx={CX} cy={CY} r={R} fill="#1A0500" />
       <image href={src} x={CX - R} y={CY - R - 5.5 * K} width={137 * K} height={154 * K} preserveAspectRatio="xMidYMin slice" clipPath={`url(#c${id})`} />
-      <image href="/img/portrait-frame.png" x={CX - 205.5 * F} y={CY - 189.5 * F} width={411 * F} height={380 * F} preserveAspectRatio="none" />
+      <image href="/img/portrait-frame.webp" x={CX - 205.5 * F} y={CY - 189.5 * F} width={411 * F} height={380 * F} preserveAspectRatio="none" />
     </svg>
   )
 }

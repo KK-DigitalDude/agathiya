@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import Visitors from '../components/Visitors.jsx'
 import Services from '../components/Services.jsx'
 import MessageForm from '../components/MessageForm.jsx'
@@ -7,6 +6,7 @@ import { Kundli, MoonDivider, Reveal, SectionTitle, Leaf, HexPortrait } from '..
 import { LotusDivider, PalmLeaf, PlanetRow, TopPill, CtaBlock, AstroWheel, Olai, Thumb, StarDots } from '../components/RefDecor.jsx'
 import { slides, team, countries, about, testimonials } from '../data.js'
 import { useLang } from '../i18n/index.jsx'
+import Faq from '../components/Faq.jsx'
 import { updateSeoMetadata } from '../lib/seo.js'
 
 const WorldMap = lazy(() => import('../components/WorldMap.jsx'))
@@ -16,6 +16,9 @@ const SIGNS = '♈♉♊♋'
 function Hero() {
   const { t } = useLang()
   const [i, setI] = useState(0)
+  // only download a slide once it is about to be shown
+  const [seen, setSeen] = useState(() => new Set([0]))
+  useEffect(() => { setSeen((v) => (v.has(i) ? v : new Set(v).add(i))) }, [i])
   const start = useRef(null)
   const n = slides.length
   const go = (d) => setI((v) => (v + d + n) % n)
@@ -36,11 +39,11 @@ function Hero() {
     <div className="hero wrap">
       <div className="slider" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={t('Sri Agathiya Siva Nadi')}
         onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null }} onKeyDown={key}>
-        <AnimatePresence mode="sync">
-          <motion.div key={i} className="slide" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
-            <img className="slide-fg" src={slides[i]} alt={`${t('Nadi astrology at Sivasamy Siva Nadi Astrology Center, Chennai')} ${i + 1}`} draggable={false} />
-          </motion.div>
-        </AnimatePresence>
+        {slides.map((src, k) => (seen.has(k) ? (
+          <div key={src} className={'slide' + (k === i ? ' on' : '')} aria-hidden={k !== i}>
+            <img className="slide-fg" src={src} srcSet={`${src.replace('.webp', '-640.webp')} 640w, ${src.replace('.webp', '-800.webp')} 800w, ${src.replace('.webp', '-1000.webp')} 1000w, ${src} 1600w`} sizes="(max-width: 1220px) 94vw, 1180px" width="1600" height="1067" fetchPriority={k === 0 ? 'high' : 'auto'} alt={`${t('Nadi astrology at Sivasamy Siva Nadi Astrology Center, Chennai')} ${k + 1}`} draggable={false} />
+          </div>
+        ) : null))}
         <button type="button" className="sl-arrow prev" aria-label={t('Previous slide')} onClick={() => go(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
         </button>
@@ -55,6 +58,17 @@ function Hero() {
   )
 }
 
+function LazyMap() {
+  const ref = useRef(null)
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShow(true); io.disconnect() } }, { rootMargin: '400px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref}>{show ? <Suspense fallback={<div className="wmap-ph" />}><WorldMap /></Suspense> : <div className="wmap-ph" />}</div>
+}
+
 function Lineage() {
   const { t } = useLang()
   return (
@@ -66,17 +80,17 @@ function Lineage() {
       <div className="wrap">
         <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}<span className="h1-sub">{t('Nadi Astrology in Chennai')}</span></SectionTitle>
         <Reveal className="badges">
-          <img className="b-lang" src="/img/lang.png" alt="" loading="lazy" decoding="async" />
-          <img className="b-orig" src="/img/heritage-badge.png" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
+          <img className="b-lang" src="/img/lang.webp" alt="Siva Nadi written in English, Telugu, Kannada and Hindi" width="452" height="29" loading="lazy" decoding="async" />
+          <img className="b-orig" src="/img/heritage-badge.webp" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
         </Reveal>
         <div className="lineage">
           {team.map((p, k) => (
             <Reveal key={p.name} delay={k * 0.12} className="person">
               <div className="pwrap">
                 <span className="thread" aria-hidden="true" />
-                <motion.div className="hexwrap" whileHover={{ y: -8, scale: 1.04 }} transition={{ type: 'spring', stiffness: 240, damping: 16 }}>
+                <div className="hexwrap">
                   <HexPortrait src={p.img} alt={t(p.name)} glyph={SIGNS[k]} />
-                </motion.div>
+                </div>
               </div>
               <Leaf className="sm plate">
                 <h2>{t(p.name)}</h2>
@@ -127,7 +141,7 @@ export default function Home() {
       <section className="s-services">
         <PalmLeaf side="left" />
         <div className="wrap">
-          <SectionTitle>{t('Our Services')}</SectionTitle>
+          <SectionTitle>{lang === 'en' ? 'Our Nadi Astrology Services' : t('Our Services')}</SectionTitle>
           <Services />
           <CtaBlock to="/contact" main={t('Consult the Nadi — Contact Us') + ' →'} sub={t('Call') + ' +91 9443828187'} />
         </div>
@@ -141,7 +155,7 @@ export default function Home() {
         <div className="wrap">
           <SectionTitle><span id="map-h">{t('Countries We Serve')}</span></SectionTitle>
           <TopPill>{t('Trusted in')} {countries.length} {t('countries')} • {t('click a country to zoom in')}</TopPill>
-          <Suspense fallback={<div className="wmap-ph" />}><WorldMap /></Suspense>
+          <LazyMap />
         </div>
       </section>
 
@@ -150,7 +164,7 @@ export default function Home() {
       <section className="s-testi">
         <PalmLeaf side="right" />
         <div className="wrap">
-          <SectionTitle>{t('Testimonials')}</SectionTitle>
+          <SectionTitle>{lang === 'en' ? 'Nadi Astrology Testimonials' : t('Testimonials')}</SectionTitle>
           <div className="tgrid">
             {testimonials.map((x, i) => (
               <Reveal key={x.n} delay={(i % 2) * 0.12} className={'tcell c' + i}>
@@ -163,6 +177,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {lang === 'en' && <Faq />}
 
       <PlanetRow />
 

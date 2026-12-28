@@ -23,13 +23,13 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const slides = ['/img/home-slide-5.jpg', '/img/home-slide-4.jpg', '/img/home-slide-3.jpg', '/img/home-slide-2.jpg', '/img/home-slide-1.jpg']
+export const slides = ['/img/home-slide-5.webp', '/img/home-slide-4.webp', '/img/home-slide-3.webp', '/img/home-slide-2.webp', '/img/home-slide-1.webp']
 
 export const team = [
-  { img: '/img/001.jpg', name: 'Sri Samy Sachithanantham', role: ['Great Grand Father'] },
-  { img: '/img/002.jpg', name: 'Sri Arul Siva Arumugam', role: ['Grand Father'] },
-  { img: '/img/sivasamy-pic.png', name: 'Guruji A.Sivasamy M.A, Ph.D', role: ['Father'] },
-  { img: '/img/iswariya-circle.jpg', name: 'Sri. Iswariya sivasamy M.Sc', role: ['Cheif Advisor', '(D/O A.Sivasamy)'] },
+  { img: '/img/001.webp', name: 'Sri Samy Sachithanantham', role: ['Great Grand Father'] },
+  { img: '/img/002.webp', name: 'Sri Arul Siva Arumugam', role: ['Grand Father'] },
+  { img: '/img/sivasamy-pic.webp', name: 'Guruji A.Sivasamy M.A, Ph.D', role: ['Father'] },
+  { img: '/img/iswariya-circle.webp', name: 'Sri. Iswariya sivasamy M.Sc', role: ['Cheif Advisor', '(D/O A.Sivasamy)'] },
 ]
 
 export const about = [
@@ -40,13 +40,13 @@ export const about = [
 ]
 
 export const services = [
-  { img: '/img/s1.png', title: 'Nadi Astrology', href: '/about-nadi', glyph: '☉' },
-  { img: '/img/s2.png', title: 'Gem Astrology', href: '/other-services', glyph: '☽' },
-  { img: '/img/s3.png', title: 'Vedic Astrology', href: '/other-services', glyph: '♂' },
-  { img: '/img/s4.png', title: 'Numerology', href: '/other-services', glyph: '☿' },
-  { img: '/img/s5.png', title: 'Poojas', href: '/poojas-yantras', glyph: '♃' },
-  { img: '/img/s6.png', title: 'Yantras', href: '/poojas-yantras', glyph: '♀' },
-  { img: '/img/s7.png', title: 'Statues', href: '/poojas-yantras', glyph: '♄' },
+  { img: '/img/s1.webp', title: 'Nadi Astrology', href: '/about-nadi', glyph: '☉' },
+  { img: '/img/s2.webp', title: 'Gem Astrology', href: '/other-services', glyph: '☽' },
+  { img: '/img/s3.webp', title: 'Vedic Astrology', href: '/other-services', glyph: '♂' },
+  { img: '/img/s4.webp', title: 'Numerology', href: '/other-services', glyph: '☿' },
+  { img: '/img/s5.webp', title: 'Poojas', href: '/poojas-yantras', glyph: '♃' },
+  { img: '/img/s6.webp', title: 'Yantras', href: '/poojas-yantras', glyph: '♀' },
+  { img: '/img/s7.webp', title: 'Statues', href: '/poojas-yantras', glyph: '♄' },
 ]
 
 export const testimonials = [
@@ -65,3 +65,9 @@ export const countries = ['India', 'Canada', 'Russia', 'UK', 'USA', 'UAE', 'Mala
 
 // One WhatsApp number for the floating icon and the message form.
 export const WA_NUMBER = '919443828187'
+
+export const social = [
+  { label: 'Facebook', href: 'https://www.facebook.com/agathiyastrology.info' },
+  { label: 'X (Twitter)', href: 'https://twitter.com/Agathiyastro' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UC9pCU0LgsqUAWE383aZpMOQ' },
+]

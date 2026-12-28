@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import React, { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { nav } from '../data.js'
 import { useLang } from '../i18n/index.jsx'
@@ -11,11 +10,14 @@ export default function Nav() {
   const [stuck, setStuck] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => { setOpen(false); setSub(false) }, [pathname])
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
+  const bar = useRef(null)
 
   useEffect(() => {
-    const on = () => setStuck(window.scrollY > 160)
+    const on = () => {
+      setStuck(window.scrollY > 160)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -33,20 +35,16 @@ export default function Nav() {
               <button className="navlink" aria-haspopup="true" aria-expanded={sub} onClick={() => setSub(!sub)}>
                 {t(n.label)}<svg viewBox="0 0 10 6" width="9" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
               </button>
-              <AnimatePresence>
-                {sub && (
-                  <motion.div className="sub" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.22 }}>
-                    {n.children.map((c) => <Link key={c.label} to={c.href}>{t(c.label)}</Link>)}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <div className={'sub' + (sub ? ' open' : '')}>
+                  {n.children.map((c) => <Link key={c.label} to={c.href}>{t(c.label)}</Link>)}
+                </div>
             </li>
           ) : (
             <li key={n.label}><NavLink className={({ isActive }) => 'navlink' + (isActive ? ' on' : '')} to={n.href} end={n.end}>{t(n.label)}</NavLink></li>
           )
         )}
       </ul>
-      <motion.span className="progress" style={{ scaleX: progress }} />
+      <span ref={bar} className="progress" style={{ transform: 'scaleX(0)' }} />
     </nav>
   )
 }

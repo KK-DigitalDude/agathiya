@@ -1,4 +1,6 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import React, { createContext, useContext, useMemo } from 'react'
+import { translateHtml } from './translate.js'
+import { urlLang, localize } from './urls.js'
 
 // English is the source text. Every other language is a dictionary { 'English text': 'translation' }
 // loaded on demand, so visitors only download the language they pick.
@@ -18,7 +20,11 @@ const loaders = {
 }
 const KEY = 'nadi-lang'
 
-export function storedLang() {
+export function remember(lang) {
+  try { localStorage.setItem(KEY, lang) } catch { /* private mode */ }
+}
+
+function storedLang() {
   try {
     const l = localStorage.getItem(KEY)
     return l && loaders[l] ? l : 'en'
@@ -29,58 +35,36 @@ export async function loadDict(lang) {
   return lang === 'en' ? null : (await loaders[lang]()).default
 }
 
-function applyLang(lang) {
-  document.documentElement.lang = lang
-}
-
-const norm = (s) => s.replace(/\s+/g, ' ').trim()
-
-// Translate the text nodes of an HTML string (inner-page content) using the dictionary.
-function translateHtml(html, dict) {
-  const doc = new DOMParser().parseFromString('<body>' + html, 'text/html')
-  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT)
-  const nodes = []
-  while (walker.nextNode()) nodes.push(walker.currentNode)
-  for (const n of nodes) {
-    const key = norm(n.nodeValue)
-    const hit = key && dict[key]
-    if (hit) {
-      const lead = /^\s/.test(n.nodeValue) ? ' ' : ''
-      const trail = /\s$/.test(n.nodeValue) ? ' ' : ''
-      n.nodeValue = lead + hit + trail
-    }
-  }
-  return doc.body.innerHTML
+const setLang = (lang) => {
+  remember(lang)
+  window.location.assign(localize(window.location.pathname, lang))
 }
 
 const Ctx = createContext({ lang: 'en', t: (s) => s, th: (h) => h, setLang() {} })
 export const useLang = () => useContext(Ctx)
 
 export function LangProvider({ initial, children }) {
-  const [state, setState] = useState(initial)
-
-  const setLang = useCallback(async (lang) => {
-    const dict = await loadDict(lang)
-    applyLang(lang)
-    try { localStorage.setItem(KEY, lang) } catch { /* private mode */ }
-    setState({ lang, dict })
-  }, [])
-
   const value = useMemo(() => {
-    const { lang, dict } = state
+    const { lang, dict } = initial
     return {
       lang,
       setLang,
       t: (s) => (dict && dict[s]) || s,
-      th: (html) => (dict ? translateHtml(html, dict) : html),
+      th: (html) => (dict ? translateHtml(html, dict, lang) : html),
     }
-  }, [state, setLang])
+  }, [initial])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
+// The address decides the language. A visitor who chose another language earlier is sent to that version.
 export async function bootLang() {
-  const lang = storedLang()
-  applyLang(lang)
+  let lang = urlLang(window.location.pathname)
+  const saved = storedLang()
+  if (lang === 'en' && saved !== 'en') {
+    window.location.replace(localize(window.location.pathname, saved))
+    return new Promise(() => {})
+  }
+  document.documentElement.lang = lang
   return { lang, dict: await loadDict(lang) }
 }

@@ -83,7 +83,7 @@ export default function Visitors() {
       {visitors.map((v, i) => (
         <figure key={v.img} className="vcard">
           <div className="vframe">
-              <div className="vphoto"><img src={v.img} alt={hidden ? '' : t(v.name)} loading="lazy" draggable={false} /></div>
+              <div className="vphoto"><img src={v.img} alt={t(v.name)} width="200" height="200" loading="lazy" decoding="async" draggable={false} /></div>
             <figcaption>{t(v.name)}</figcaption>
           </div>
         </figure>

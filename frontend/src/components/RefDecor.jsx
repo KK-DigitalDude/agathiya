@@ -72,10 +72,10 @@ export function AstroWheel({ side = 'left' }) {
 
 // floating palm-leaf manuscript picture / thumbprint (reference "olai chuvadi" + "thumbprint" decorations)
 export function Olai({ side = 'left', pos = 'top' }) {
-  return <div className={'olai-deco ' + side + ' ' + pos} aria-hidden="true"><img src="/img/olaichuvadi.webp" alt="" loading="lazy" decoding="async" width="700" height="467" /></div>
+  return <div className={'olai-deco ' + side + ' ' + pos} aria-hidden="true"><img src="/img/olaichuvadi.webp" alt="Palm-leaf Nadi manuscript" loading="lazy" decoding="async" width="700" height="467" /></div>
 }
 export function Thumb({ side = 'right', pos = 'top' }) {
-  return <div className={'thumb-deco ' + side + ' ' + pos} aria-hidden="true"><img src="/img/thumbprint.webp" alt="" loading="lazy" decoding="async" width="420" height="420" /></div>
+  return <div className={'thumb-deco ' + side + ' ' + pos} aria-hidden="true"><img src="/img/thumbprint.webp" alt="Thumb impression used to find a Nadi leaf" loading="lazy" decoding="async" width="420" height="420" /></div>
 }
 
 // twinkling gold dots (reference "nadi-star-dot"), kept to the empty side margins

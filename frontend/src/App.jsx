@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
 import { useLang } from './i18n/index.jsx'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
@@ -26,7 +26,7 @@ function NotFound() {
 function SwitchTo({ code }) {
   const { setLang } = useLang()
   useEffect(() => { setLang(code) }, [code, setLang])
-  return <Navigate to="/" replace />
+  return null
 }
 const LANG_ROUTES = { 'tamil-version': 'ta', 'telugu-version': 'te', 'kannada-version': 'kn', 'hindi-version': 'hi' }
 

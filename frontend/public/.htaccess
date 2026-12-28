@@ -7,26 +7,29 @@
   RewriteRule ^ https://iswariyasivasamy.com%{REQUEST_URI} [L,R=301]
 
   # direct visits to /about-nadi.html go to the clean URL (index.html is left alone)
-  RewriteCond %{THE_REQUEST} \s/+(?!index\.html)([A-Za-z0-9_-]+)\.html[\s?]
+  RewriteCond %{THE_REQUEST} \s/+((?:(?:ta|te|kn|hi)/)?(?!index\.html)[A-Za-z0-9_-]+)\.html[\s?]
   RewriteRule ^ /%1 [R=301,L]
+
+  # old language addresses
+  RewriteRule ^tamil-version/?$ /ta [R=301,L]
+  RewriteRule ^telugu-version/?$ /te [R=301,L]
+  RewriteRule ^kannada-version/?$ /kn [R=301,L]
+  RewriteRule ^hindi-version/?$ /hi [R=301,L]
+
+  # language home pages: /ta -> ta/index.html
+  RewriteRule ^(ta|te|kn|hi)/?$ /$1/index.html [L]
 
   # 2) /about-nadi -> about-nadi.html (static page with its own title/description for search engines)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^([A-Za-z0-9_-]+)/?$ /$1.html [L]
+  RewriteRule ^((?:(?:ta|te|kn|hi)/)?[A-Za-z0-9_-]+)/?$ /$1.html [L]
 
-  # 3) Single-page-app fallback
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]+$
-  RewriteRule . /index.html [L]
 </IfModule>
 
 # Compression
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/manifest+json image/svg+xml text/xml application/xml
+  AddOutputFilterByType DEFLATE text/plain text/html text/css application/javascript application/json application/manifest+json image/svg+xml text/xml application/xml
 </IfModule>
 
 # Caching
@@ -35,6 +38,7 @@
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
@@ -43,8 +47,8 @@
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
-  <FilesMatch "\.(ico|png|jpg|webp|svg)$">
-    Header set Cache-Control "public, max-age=2592000"
+  <FilesMatch "\.(ico|png|jpg|webp|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -53,4 +57,11 @@
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 Options -Indexes
-ErrorDocument 404 /index.html
+# /ta is served directly instead of redirecting to /ta/
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2

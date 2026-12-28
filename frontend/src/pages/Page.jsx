@@ -8,6 +8,7 @@ import Gallery from './Gallery.jsx'
 import { useLang } from '../i18n/index.jsx'
 import { descriptionFromHtml, updateSeoMetadata } from '../lib/seo.js'
 import seo from '../content/seo.json'
+import { basePath, ENGLISH_ONLY } from '../i18n/urls.js'
 
 const SLOT = '<!--SLOT:contact-form-->'
 
@@ -23,7 +24,7 @@ export default function Page({ slug }) {
       title: custom ? custom.title : `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`,
       description: custom ? custom.description : descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
       path: `/${slug}`,
-      noindex: !!(seo[slug] && seo[slug].noindex),
+      noindex: !!(seo[slug] && seo[slug].noindex) || (lang !== 'en' && ENGLISH_ONLY.includes('/' + slug)),
       crumbs: [{ name: 'Home', path: '/' }, { name: page.title, path: `/${slug}` }],
     })
     setSlot(document.getElementById('slot-contact-form'))
@@ -31,10 +32,21 @@ export default function Page({ slug }) {
 
   // Links that pointed at the old site now stay inside this one.
   const onClick = (e) => {
+    // Videos load the YouTube player only when asked for, so no YouTube scripts or cookies on page view.
+    const v = e.target.closest('a[data-yt]')
+    if (v && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
+      e.preventDefault()
+      const f = document.createElement('iframe')
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1`
+      f.title = 'Nadi astrology video'
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      v.replaceWith(f)
+      return
+    }
     const a = e.target.closest('a[data-internal]')
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
-    navigate(a.getAttribute('href'))
+    navigate(basePath(a.getAttribute('href')))
   }
 
   const html = th(page.html.replace(SLOT, '<div id="slot-contact-form"></div>'))
