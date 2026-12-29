@@ -8,6 +8,7 @@ import Gallery from './Gallery.jsx'
 import { useLang } from '../i18n/index.jsx'
 import { descriptionFromHtml, updateSeoMetadata } from '../lib/seo.js'
 import seo from '../content/seo.json'
+import { LEGAL } from '../content/legal-translations.js'
 import { basePath, ENGLISH_ONLY } from '../i18n/urls.js'
 
 const SLOT = '<!--SLOT:contact-form-->'
@@ -17,12 +18,14 @@ export default function Page({ slug }) {
   const { t, th, lang } = useLang()
   const navigate = useNavigate()
   const [slot, setSlot] = useState(null)
+  // Privacy Policy and Terms have their own translated text; other pages use the English text with translated strings
+  const body = (lang !== 'en' && LEGAL[lang] && LEGAL[lang][slug]) || page.html
 
   useEffect(() => {
     const custom = lang === 'en' ? seo[slug] : null
     updateSeoMetadata({
-      title: custom ? custom.title : `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`,
-      description: custom ? custom.description : descriptionFromHtml(th(page.html.replace(SLOT, ' '))),
+      title: custom ? custom.title : `${t(page.title)} | Sivasamy Siva Nadi`,
+      description: custom ? custom.description : descriptionFromHtml(th(body.replace(SLOT, ' '))),
       path: `/${slug}`,
       noindex: !!(seo[slug] && seo[slug].noindex) || (lang !== 'en' && ENGLISH_ONLY.includes('/' + slug)),
       crumbs: [{ name: 'Home', path: '/' }, { name: page.title, path: `/${slug}` }],
@@ -49,7 +52,7 @@ export default function Page({ slug }) {
     navigate(basePath(a.getAttribute('href')))
   }
 
-  const html = th(page.html.replace(SLOT, '<div id="slot-contact-form"></div>'))
+  const html = th(body.replace(SLOT, '<div id="slot-contact-form"></div>'))
   return (
     <>
       <PageHero title={(lang === 'en' && seo[slug]?.h1) || t(page.title)} />

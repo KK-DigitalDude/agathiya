@@ -1,4 +1,4 @@
-// Google Analytics is set up in index.html. Paste a Meta Pixel ID here to switch it on; while empty nothing is loaded.
+// Paste a Meta Pixel ID here to switch it on; while empty nothing is loaded.
 const PIXEL_ID = '' // Meta (Facebook) Pixel, e.g. '123456789012345'
 
 const add = (src) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s) }

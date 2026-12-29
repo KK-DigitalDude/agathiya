@@ -779,3 +779,22 @@ footer .contact li a.maplink:hover{color:#1A0500}
 
 /* soft backdrop while the first photo loads, instead of a black box */
 .slider{background:#EFE3D3}
+
+/* phones and tablets: every button and link is at least 44px tall, so it is easy to tap */
+@media(max-width:900px),(pointer:coarse){
+  .topbar a{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px}
+  .langs{row-gap:8px;column-gap:8px}
+  .langs button{min-height:44px;min-width:56px}
+  .sl-arrow{width:44px;height:44px}
+  .dots{gap:4px}
+  .dots button{width:32px;height:44px}
+  .dots{bottom:0}
+  footer .quick{row-gap:0}
+  footer .quick li{margin-block:0}
+  footer .quick a{display:inline-flex;align-items:center;min-height:44px;min-width:96px}
+  .maplink,footer .contact li a.maplink{min-height:44px}
+  .legal-links a,.copy a,.info-block .trxt a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+}
+@media(max-width:900px),(pointer:coarse){
+  .wmap-list button{min-height:44px}
+}

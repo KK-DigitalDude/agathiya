@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, join } from 'node:path'
 
 import { translateHtml } from '../src/i18n/translate.js'
+import { LEGAL } from '../src/content/legal-translations.js'
 import { SITE_URL as SITE, CODES, ENGLISH_ONLY, localize, absolute, alternates } from '../src/i18n/urls.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -21,13 +22,15 @@ const { render } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.
 const faq = JSON.parse(readFileSync(join(root, 'src/content/faq.json'), 'utf8'))
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = []
+const FB = /<meta name="facebook-domain-verification"[^>]*>\n?/
+const fbVerify = (template.match(FB) || [''])[0]
 const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n</head>`
 const hreflang = (path) => alternates(path).map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />\n`).join('')
 // inline the stylesheet (about 12 kB compressed) so nothing blocks the first paint
 const cssFile = readdirSync(join(root, 'dist/assets')).find((f) => /^index-.*\.css$/.test(f))
 const css = readFileSync(join(root, 'dist/assets', cssFile), 'utf8')
 // the page is already HTML, so the script can wait behind the main photo and fonts
-const shell = template.replace('<script type="module"', '<script type="module" fetchpriority="low"').replace(/<link rel="stylesheet"[^>]*href="\/assets\/index-[^"]*\.css">/, () => `<style>${css}</style>`)
+const shell = template.replace('<script type="module"', '<script type="module" fetchpriority="low"').replace(/<meta name="facebook-domain-verification"[^>]*>\n?/, '').replace(/<link rel="stylesheet"[^>]*href="\/assets\/index-[^"]*\.css">/, () => `<style>${css}</style>`)
 const fonts = ['plus-jakarta-sans-latin', 'outfit-latin']
   .map((n) => readdirSync(join(root, 'dist/assets')).find((f) => f.startsWith(n)))
   .filter(Boolean)
@@ -73,7 +76,7 @@ for (const lang of CODES) {
   mkdirSync(out, { recursive: true })
 
   // home page
-  let home = shell.replace('</head>', () => hreflang('/') + '</head>')
+  let home = shell.replace('</head>', () => hreflang('/') + (lang === 'en' ? fbVerify : '') + '</head>')
   if (lang === 'en') {
     home = home.replace('</head>', () => ld({
       '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -90,8 +93,9 @@ for (const lang of CODES) {
     const meta = seo[slug] || {}
     const path = `/${slug}`
     const hidden = !!meta.noindex || (lang !== 'en' && ENGLISH_ONLY.includes(path))
-    const title = lang === 'en' ? meta.title || `${page.title} | Sivasamy Siva Nadi` : `${t(page.title)} | Nadi Astrology Chennai – Sivasamy Siva Nadi`
-    const description = lang === 'en' ? meta.description || clip(text(page.html)) : clip(text(translateHtml(page.html, dict, lang)))
+    const title = lang === 'en' ? meta.title || `${page.title} | Sivasamy Siva Nadi` : `${t(page.title)} | Sivasamy Siva Nadi`
+    const src = (lang !== 'en' && LEGAL[lang] && LEGAL[lang][slug]) || page.html
+    const description = lang === 'en' ? meta.description || clip(text(page.html)) : clip(text(translateHtml(src, dict, lang)))
     const url = absolute(localize(path, lang))
     let html = setHead(shell, { title, description, url })
     if (hidden) html = toNoindex(html)

@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://iswariyasivasamy.com'
 export const CODES = ['en', 'ta', 'te', 'kn', 'hi']
 // Pages that stay out of search results in other languages (not translated yet, or never indexed).
-export const ENGLISH_ONLY = ['/privacy-policy', '/terms-and-conditions', '/online-payment']
+export const ENGLISH_ONLY = ['/online-payment']
 
 const PREFIX = /^\/(ta|te|kn|hi)(?=\/|$)/
 export const urlLang = (path) => (path.match(PREFIX) || [])[1] || 'en'
