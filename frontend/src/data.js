@@ -65,9 +65,3 @@ export const countries = ['India', 'Canada', 'Russia', 'UK', 'USA', 'UAE', 'Mala
 
 // One WhatsApp number for the floating icon and the message form.
 export const WA_NUMBER = '919443828187'
-
-export const social = [
-  { label: 'Facebook', href: 'https://www.facebook.com/agathiyastrology.info' },
-  { label: 'X (Twitter)', href: 'https://twitter.com/Agathiyastro' },
-  { label: 'YouTube', href: 'https://www.youtube.com/channel/UC9pCU0LgsqUAWE383aZpMOQ' },
-]

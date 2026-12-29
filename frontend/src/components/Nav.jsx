@@ -18,9 +18,9 @@ export default function Nav() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
     }
-    on()
+    const first = requestAnimationFrame(on)
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    return () => { cancelAnimationFrame(first); window.removeEventListener('scroll', on) }
   }, [])
 
   return (

@@ -33,11 +33,20 @@ const fonts = ['plus-jakarta-sans-latin', 'outfit-latin']
   .filter(Boolean)
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n')
+const SCRIPT = { ta: 'tamil', te: 'telugu', kn: 'kannada', hi: 'devanagari' }
+const assets = readdirSync(join(root, 'dist/assets'))
+const langPreloads = (lang) => {
+  const dictFile = assets.find((f) => f.startsWith(`${lang}-`) && f.endsWith('.js'))
+  const font = assets.find((f) => f.startsWith(`noto-serif-${SCRIPT[lang]}-`))
+  return (dictFile ? `\n<link rel="modulepreload" href="/assets/${dictFile}" />` : '') +
+    (font ? `\n<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />` : '')
+}
 const withApp = async (html, path, lang = 'en', dict = null) => {
   const app = await render(path, lang, dict)
+  const early = lang === 'en' ? '' : langPreloads(lang)
   return html
     .replace(/<html lang="[^"]*"/, () => `<html lang="${lang}"`)
-    .replace('</title>', () => `</title>\n${fonts}`)
+    .replace('</title>', () => `</title>\n${fonts}${early}`)
     .replace('<div id="root"></div>', () => `<div id="root" data-path="${localize(path, lang)}">${app}</div>`)
 }
 const setHead = (html, { title, description, url }) => html

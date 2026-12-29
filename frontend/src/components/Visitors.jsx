@@ -20,7 +20,6 @@ export default function Visitors() {
     const st = s.current
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const measure = () => { st.w = half.current.offsetWidth || 1 }
-    measure()
     const ro = new ResizeObserver(measure)
     ro.observe(half.current)
     let raf, last = performance.now(), visible = true

@@ -81,7 +81,7 @@ function Lineage() {
         <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}<span className="h1-sub">{t('Nadi Astrology in Chennai')}</span></SectionTitle>
         <Reveal className="badges">
           <img className="b-lang" src="/img/lang.webp" alt="Siva Nadi written in English, Telugu, Kannada and Hindi" width="452" height="29" loading="lazy" decoding="async" />
-          <img className="b-orig" src="/img/heritage-badge.webp" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
+          <img className="b-orig" src="/img/heritage-badge-360.webp" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
         </Reveal>
         <div className="lineage">
           {team.map((p, k) => (
@@ -134,7 +134,7 @@ export default function Home() {
       </section>
 
       <section className="s-visitors">
-        <div className="wrap"><SectionTitle>{t('Our Visitors')}</SectionTitle></div>
+        <div className="wrap"><SectionTitle>{lang === 'en' ? 'Our Nadi Astrology Visitors' : t('Our Visitors')}</SectionTitle></div>
         <Reveal className="vfull"><Visitors /></Reveal>
       </section>
 
@@ -153,7 +153,7 @@ export default function Home() {
         <Olai side="left" pos="top" />
         <Thumb side="right" />
         <div className="wrap">
-          <SectionTitle><span id="map-h">{t('Countries We Serve')}</span></SectionTitle>
+          <SectionTitle><span id="map-h">{lang === 'en' ? 'Countries We Serve with Nadi Astrology' : t('Countries We Serve')}</span></SectionTitle>
           <TopPill>{t('Trusted in')} {countries.length} {t('countries')} • {t('click a country to zoom in')}</TopPill>
           <LazyMap />
         </div>
@@ -186,7 +186,7 @@ export default function Home() {
         <AstroWheel side="left" />
         <Olai side="right" pos="top" />
         <div className="wrap">
-          <SectionTitle>{t('Send Us A Message')}</SectionTitle>
+          <SectionTitle>{lang === 'en' ? 'Book Your Nadi Astrology Reading' : t('Send Us A Message')}</SectionTitle>
           <Reveal><MessageForm variant="home" /></Reveal>
         </div>
       </section>

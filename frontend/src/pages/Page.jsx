@@ -52,7 +52,7 @@ export default function Page({ slug }) {
   const html = th(page.html.replace(SLOT, '<div id="slot-contact-form"></div>'))
   return (
     <>
-      <PageHero title={t(page.title)} />
+      <PageHero title={(lang === 'en' && seo[slug]?.h1) || t(page.title)} />
       <section className="inner">
         {slug === 'gallery' ? (
           <>

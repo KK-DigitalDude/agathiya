@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import Nav from './Nav.jsx'
 import { Wheel, Kundli, Sky, Reveal } from './Cosmos.jsx'
-import { quickLinks, countries, social, WA_NUMBER } from '../data.js'
+import { quickLinks, countries, WA_NUMBER } from '../data.js'
 import { useLang, LANGS, remember } from '../i18n/index.jsx'
 import { localize } from '../i18n/urls.js'
 
@@ -38,7 +38,7 @@ function Masthead() {
         </div>
         <div className="plates">
           <div>
-            <Link to="/" className="logo"><img src="/img/logo-banner.webp" width="1200" height="357" fetchPriority="high" alt={t('Sivasamy Siva Nadi Astrology Center')} /></Link>
+            <Link to="/" className="logo"><img src="/img/logo-banner.webp" srcSet="/img/logo-banner-330.webp 330w, /img/logo-banner.webp 660w" sizes="330px" width="1200" height="357" fetchPriority="high" alt={t('Sivasamy Siva Nadi Astrology Center')} /></Link>
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ function Footer() {
           <div>
             <h2>{t('Contact Us')}</h2>
             <ul className="contact">
-              <li><b>{t('Our Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')} {t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a className="maplink" href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>{t('Location')}<span aria-hidden="true">↗</span></a></li>
+              <li><b>{t('Our Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')}<br />{t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a className="maplink" href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>{t('Location')}<span aria-hidden="true">↗</span></a></li>
               <li>{t('Email')} :<br />iswariyasivasamy@gmail.com</li>
               <li>{t('Mobile')} :<br /><Phone>(+91) 9443828187</Phone><br /><Phone>(+91) 74023 27303</Phone></li>
             </ul>
@@ -83,7 +83,6 @@ function Footer() {
         </div>
       </footer>
       <div className="copy">
-        <div className="socials">{social.map((x) => <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer">{x.label}</a>)}</div>
         <div className="legal-links"><Link to="/privacy-policy">{t('Privacy Policy')}</Link><span aria-hidden="true"> · </span><Link to="/terms-and-conditions">{t('Terms & Conditions')}</Link></div>{t('Copyright @')} <Phone>2026</Phone> {t('Sri Agathiya Siva Nadi. All Rights Reserved. Powered by')} <a href="https://digital-dude.com/" target="_blank" rel="noopener noreferrer">Digital Dude</a></div>
     </>
   )

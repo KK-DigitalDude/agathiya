@@ -345,10 +345,6 @@ footer p{margin-bottom:1rem;color:#e8dcc6}
 .prose .info-block{margin-bottom:1.4rem;padding:1.4rem 1.8rem}
 .prose .info-block p{margin-bottom:.8rem}
 .prose .info-block a{color:var(--kumkum)}
-.prose .social-links ul{list-style:none;display:flex;gap:.9rem}
-.prose .social-links a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold);transition:.3s}
-.prose .social-links a:hover{transform:translateY(-4px) rotate(8deg)}
-.prose .social-links img{width:24px;height:24px;border:0;box-shadow:none;border-radius:0}
 .prose .main_contact_title h2{margin:1.2rem 0 1.4rem}
 .prose .convenient_bx{margin-bottom:1rem}
 .prose .main_contact_right .form{margin:0}
@@ -524,7 +520,6 @@ footer h2::after{background:var(--saffron)}
 .prose a:hover{color:var(--saffron)}
 .prose img{box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--gold3),0 14px 30px #3d1c0238}
 .prose .main_videos_bx :is(iframe,.yt){box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--gold3),0 14px 30px #3d1c0238}
-.prose .social-links a{box-shadow:0 0 0 2px var(--gold)}
 .gitem:hover{box-shadow:0 8px 24px #B8860B66}
 .prose .hl{color:var(--kumkum);border-bottom-color:#C05A0066}
 
@@ -751,8 +746,6 @@ footer .contact li a.maplink:hover{color:#1A0500}
 .page-in{animation:fade-in .4s ease}
 .sub,.lightbox,.lightbox img{animation:fade-in .25s ease}
 .progress{transform-origin:0 50%}
-.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:1.2rem;margin-bottom:.5rem}
-.socials a{color:var(--gold2);display:inline-block;padding:.35rem .2rem}
 /* ---- FAQ ---- */
 .faq{max-width:820px;margin:0 auto;display:grid;gap:.8rem}
 .faq details{background:#fff7e8;border:1px solid rgba(184,134,11,.4);border-radius:8px;padding:.2rem 1.2rem}
@@ -783,3 +776,6 @@ footer .contact li a.maplink:hover{color:#1A0500}
 .sub:not(.open){display:none}
 :where(.prose img[height]){height:auto}
 .prose .main_prediction_left h3{font-size:1.05rem;margin-top:1.4rem}
+
+/* soft backdrop while the first photo loads, instead of a black box */
+.slider{background:#EFE3D3}
