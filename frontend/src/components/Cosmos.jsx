@@ -103,7 +103,7 @@ export function Sky() {
       {stars.map((t, i) => (
         <i key={i} className={t.g ? 'gold' : ''} style={{ left: t.x + '%', top: t.y + '%', width: t.r, height: t.r, animationDuration: t.d + 's', animationDelay: t.l + 's' }} />
       ))}
-      <b className="shoot s1" /><b className="shoot s2" />
+      <span className="shoot s1" /><span className="shoot s2" />
     </div>
   )
 }

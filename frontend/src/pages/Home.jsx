@@ -41,7 +41,7 @@ function Hero() {
         onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null }} onKeyDown={key}>
         {slides.map((src, k) => (seen.has(k) ? (
           <div key={src} className={'slide' + (k === i ? ' on' : '')} aria-hidden={k !== i}>
-            <img className="slide-fg" src={src} srcSet={`${src.replace('.webp', '-640.webp')} 640w, ${src.replace('.webp', '-800.webp')} 800w, ${src.replace('.webp', '-1000.webp')} 1000w, ${src} 1600w`} sizes="(max-width: 1220px) 94vw, 1180px" width="1600" height="1067" fetchPriority={k === 0 ? 'high' : 'auto'} alt={`${t('Nadi astrology at Sivasamy Siva Nadi Astrology Center, Chennai')} ${k + 1}`} draggable={false} />
+            <img className="slide-fg" src={src} srcSet={`${src.replace('.webp', '-640.webp')} 640w, ${src.replace('.webp', '-720.webp')} 720w, ${src.replace('.webp', '-800.webp')} 800w, ${src.replace('.webp', '-1000.webp')} 1000w, ${src} 1600w`} sizes="(max-width: 1220px) 94vw, 1180px" width="1600" height="1067" fetchPriority={k === 0 ? 'high' : 'auto'} alt={`${t('Nadi astrology at Sivasamy Siva Nadi Astrology Center, Chennai')} ${k + 1}`} draggable={false} />
           </div>
         ) : null))}
         <button type="button" className="sl-arrow prev" aria-label={t('Previous slide')} onClick={() => go(-1)}>
@@ -78,10 +78,10 @@ function Lineage() {
       <Olai side="right" pos="mid" />
       <Thumb side="left" pos="mid" />
       <div className="wrap">
-        <SectionTitle h="h1">{t('Welcome to sivasamy siva nadi astrology center')}<span className="h1-sub">{t('Nadi Astrology in Chennai')}</span></SectionTitle>
+        <SectionTitle h="h1">{t('Nadi Astrology in Chennai')}{' '}<span className="h1-sub">{t('Sivasamy Siva Nadi Astrology Center')}</span></SectionTitle>
         <Reveal className="badges">
           <img className="b-lang" src="/img/lang.webp" alt="Siva Nadi written in English, Telugu, Kannada and Hindi" width="452" height="29" loading="lazy" decoding="async" />
-          <img className="b-orig" src="/img/heritage-badge-360.webp" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
+          <img className="b-orig" src="/img/heritage-badge-360.webp" srcSet="/img/heritage-badge-240.webp 240w, /img/heritage-badge-360.webp 360w" sizes="(max-width: 666px) 160px, (max-width: 958px) 24vw, 230px" width="640" height="641" loading="lazy" decoding="async" alt={t('The original nadi family of Vaitheeswarankoil — Guruji A.Sivasamy — 5 generations of nadi heritage')} />
         </Reveal>
         <div className="lineage">
           {team.map((p, k) => (
@@ -93,7 +93,7 @@ function Lineage() {
                 </div>
               </div>
               <Leaf className="sm plate">
-                <h2>{t(p.name)}</h2>
+                <p className="pname">{t(p.name)}</p>
                 <p>{p.role.map((r, n) => <React.Fragment key={n}>{n > 0 && <br />}{t(r)}</React.Fragment>)}</p>
               </Leaf>
             </Reveal>

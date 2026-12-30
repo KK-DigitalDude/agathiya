@@ -53,27 +53,27 @@ function Footer() {
     <>
       <div className="tag">
         <Wheel className="tag-wheel" />
-        <div className="wrap"><Reveal as="p">{t('DESTINY IS NOT UNCHANGABLE ONE. IT IS CHANGEABLE!! NADI ASTROLOGY ONLY CAN DO IT!!')}</Reveal></div>
+        <div className="wrap"><Reveal as="p">{t('DESTINY IS NOT UNCHANGEABLE ONE. IT IS CHANGEABLE!! NADI ASTROLOGY ONLY CAN DO IT!!')}</Reveal></div>
       </div>
       <footer>
         <Kundli className="kundli k3" />
         <div className="wrap fgrid">
           <div>
-            <h2>{t('Quick Links')}</h2>
+            <p className="foot-h">{t('Quick Links')}</p>
             <ul className="quick">
               {quickLinks.map((l) => <li key={l.label}><Link to={l.href}>{t(l.label)}</Link></li>)}
               {LANGS.filter((l) => l.code !== lang).map((l) => <li key={l.code}><a href={localize(pathname, l.code)} lang={l.code} hrefLang={l.code} onClick={() => remember(l.code)}>{l.native}</a></li>)}
             </ul>
           </div>
           <div>
-            <h2>{t('History Of Nadi Astrology')}</h2>
+            <p className="foot-h">{t('History Of Nadi Astrology')}</p>
             <p>{t('Finding the very exact history of the nadi astrology is very difficult. Because,the period of writing can be know by us.the writing had been created thousand of years back,by the saint. By their enlightment and wisdom,they could know their future world. So, they wrote these writings it is the divine power.')}</p>
             <p>{t('How can we know the period? However, 300 years back, these bundles had arrived in this place by the blessings of god almighty.')}</p>
-            <h2 className="h-sub">{t('Countries We Serve')}</h2>
+            <p className="foot-h h-sub">{t('Countries We Serve')}</p>
             <ul className="countries">{countries.map((c) => <li key={c}>{t(c)}</li>)}</ul>
           </div>
           <div>
-            <h2>{t('Contact Us')}</h2>
+            <p className="foot-h">{t('Contact Us')}</p>
             <ul className="contact">
               <li><b>{t('Our Office')}</b><br />{t('Mrs.S.iswariya sivasamy M.Sc,')}<br />{t('SRI AGASTHYA MAHASIVA SUKSHUMA NADI JYOTHIDA NILAYAM,')} {t("D.No.10/123, Vimala Nagar, 1st Cross Street, Near Domino's, Medavakkam. Chennai -")} <Phone>600 100</Phone> {t('Tamil Nadu')}<br />{t('Phone')} : <Phone>94438 28187</Phone><br /><a className="maplink" href="https://g.page/nadi-astrology-chennai?share" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>{t('Location')}<span aria-hidden="true">↗</span></a></li>
               <li>{t('Email')} :<br />iswariyasivasamy@gmail.com</li>

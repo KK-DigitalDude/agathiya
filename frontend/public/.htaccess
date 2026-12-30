@@ -19,6 +19,10 @@
   # language home pages: /ta -> ta/index.html
   RewriteRule ^(ta|te|kn|hi)/?$ /$1/index.html [L]
 
+  # no trailing slash: /about-nadi/ -> /about-nadi (folders like /ta are left alone)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
   # 2) /about-nadi -> about-nadi.html (static page with its own title/description for search engines)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

@@ -26,7 +26,7 @@ export default function Nav() {
   return (
     <nav className={'nav' + (stuck ? ' stuck' : '')}>
       <button className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <b className="bars"><i /><i /><i /></b><em>{t('Menu')}</em>
+        <span className="bars"><i /><i /><i /></span><em>{t('Menu')}</em>
       </button>
       <ul className={open ? 'open' : ''}>
         {nav.map((n) =>

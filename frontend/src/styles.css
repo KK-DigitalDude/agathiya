@@ -151,7 +151,7 @@ section{padding:4.4rem 0;position:relative}
 .plate.leaf{border-radius:10px / 22px;margin-top:.3rem}
 .plate .in{padding:1rem 13% 1.1rem}
 .plate::before,.plate::after{width:13px;height:13px;margin-top:-6px}
-.plate h2{font-size:.9rem;line-height:1.4;color:var(--maroon);letter-spacing:.05em}
+.plate .pname{font-family:'Plus Jakarta Sans',serif;font-weight:700;font-style:normal;margin:0;font-size:.9rem;line-height:1.4;color:var(--maroon);letter-spacing:.05em}
 .plate p{font-style:italic;font-size:1.08rem;line-height:1.4;margin:.3rem 0 0;color:var(--ink)}
 .plate .cord{opacity:.25}
 
@@ -244,9 +244,9 @@ a.btn{display:inline-block;text-decoration:none}
 footer{position:relative;overflow:hidden;background:#0a0515;padding:4rem 0 2rem}
 .k3{width:520px;right:-160px;top:-60px}
 .fgrid{position:relative;display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:3.4rem}
-footer h2{color:var(--gold2);font-size:1.02rem;text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid #e3b64f55;position:relative}
-footer h2::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--kumkum)}
-.h-sub{margin-top:2rem}
+footer .foot-h{font-family:'Plus Jakarta Sans',serif;font-weight:700;letter-spacing:.02em;color:var(--gold2);font-size:1.02rem;text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid #e3b64f55;position:relative}
+footer .foot-h::after{content:"";position:absolute;left:0;bottom:-1px;width:48px;height:2px;background:var(--kumkum)}
+footer .h-sub{margin-top:2rem}
 footer ul{list-style:none}
 footer li{margin-bottom:.5rem}
 footer a{text-decoration:none;transition:.2s}
@@ -295,7 +295,7 @@ footer p{margin-bottom:1rem;color:#e8dcc6}
   .leaf .in{padding:1.8rem 14%}.leaf::before,.leaf::after{width:16px;height:16px;margin-top:-8px}
   .fields{padding:2rem 12%}
   .vcard{flex-basis:215px}
-  .plate h2{font-size:.76rem}
+  .plate .pname{font-size:.76rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
@@ -506,8 +506,8 @@ footer{background:#1A0500}
 .form input::placeholder,.form textarea::placeholder{color:#8C7F7B}
 
 /* footer details */
-footer h2{color:var(--gold2)}
-footer h2::after{background:var(--saffron)}
+footer .foot-h{color:var(--gold2)}
+footer .foot-h::after{background:var(--saffron)}
 .countries li:hover{background:var(--saffron);color:#1A0500}
 .contact b{color:var(--gold2)}
 
